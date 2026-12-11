@@ -1,0 +1,38 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+:root {
+  /* Backgrounds */
+  --background: #171717;
+  --sidebar: #202020;
+  --card: #252525;
+
+  /* Text */
+  --foreground: #ededed;
+  --muted-foreground: #a3a3a3;
+
+  /* Accent */
+  --primary: #3ecf8e;
+  --primary-foreground: #07130d;
+
+  /* Borders */
+  --border: #353535;
+
+  /* Actions */
+  --destructive: #ef4444;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
+
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+}
