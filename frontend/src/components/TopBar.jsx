@@ -1,28 +1,48 @@
-import { Plus, Search } from "lucide-react"
+
+import { Plus, Search } from "lucide-react";
 
 export default function TopBar() {
-    return (
-        <div className="flex justify-between mb-8">
-            <div className="flex flex-col ">
+  return (
+    <div className="mb-5 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 
-                <h1 className="text-3xl font-bold text-foreground">All Notes</h1>
-                <p className="text-muted-foreground">Your ideas, thoughts and plan all in one place</p>
-            </div>
+      {/* Heading */}
+      <div className="min-w-0">
+        <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
+          All Notes
+        </h1>
 
-            <div className="flex items-center justify-center gap-4">
-                <div className="flex items-center gap-2  border border-border px-3 py-2 bg-card text-foreground placeholder:text-muted-foreground rounded-md">
-                    <Search
-                        className="text-muted-foreground"
-                        size={20} />
-                    <input
-                        type="text"
-                        className="outline-none"
-                        placeholder="Search Notes..." />
-                </div>
-                <button className="bg-primary font-semibold text-lg flex justify-center gap-1 items-center px-3 py-2 rounded-md">
-                    <Plus size={20} className="text-black" /> New Note
-                </button>
-            </div>
+        <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+          Your ideas, thoughts and plans all in one place.
+        </p>
+      </div>
+
+      {/* Search and New Note */}
+      <div className="flex w-full items-center gap-2 sm:gap-3 lg:w-auto">
+
+        {/* Search Input */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 transition-colors focus-within:border-primary lg:w-64 lg:flex-none">
+          <Search
+            size={18}
+            className="shrink-0 text-muted-foreground"
+          />
+
+          <input
+            type="text"
+            placeholder="Search notes..."
+            className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+          />
         </div>
-    )
+
+        {/* New Note Button */}
+        <button
+          type="button"
+          className="flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:py-2.5"
+        >
+          <Plus size={18} />
+          <span>New Note</span>
+        </button>
+
+      </div>
+    </div>
+  );
 }
