@@ -68,15 +68,15 @@ export default function Sidebar() {
       >
         {/* Sidebar Header */}
         <div className="mb-6 flex items-center justify-between px-3 pt-3">
-            <span
-              className={`${isCollapsed ? "lg:hidden" : ""} whitespace-nowrap text-xl font-bold flex min-w-0 items-center gap-2`}
-            >
-                 <span className="shrink-0 text-3xl font-bold text-green-400">
+          <span
+            className={`${isCollapsed ? "lg:hidden" : ""} whitespace-nowrap text-xl font-bold flex min-w-0 items-center gap-2`}
+          >
+            <span className="shrink-0 text-3xl font-bold text-green-400">
               TB
             </span>
-              Thinkboard
-            </span>
-         
+            Thinkboard
+          </span>
+
           {/* Desktop Collapse Button */}
           <button
             type="button"
@@ -116,10 +116,9 @@ export default function Sidebar() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-md px-3 py-1 text-base font-medium tracking-tight transition-colors
                   ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
-                  ${
-                    isActive
-                      ? "bg-green-400/20 text-green-400"
-                      : "hover:bg-green-400/5"
+                  ${isActive
+                    ? "bg-green-400/20 text-green-400"
+                    : "hover:bg-green-400/5"
                   }`
                 }
               >

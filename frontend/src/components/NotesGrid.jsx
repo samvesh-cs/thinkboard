@@ -15,7 +15,7 @@ export default function NotesGrid({ notes, loading }) {
   if (!notes || notes.length === 0) {
     return (
       <div className="flex min-h-60 flex-col items-center justify-center px-4 text-center">
-        <h2 className="text-lg font-semibold text-foreground">
+        <h2 className="text-xl font-semibold text-green-400">
           No notes found
         </h2>
         <p className="mt-2 text-sm text-muted-foreground">

@@ -25,7 +25,7 @@ export default function NoteCard({ data }) {
 
       {/* Card Header */}
       <div className="flex min-w-0 items-start justify-between gap-3">
-        <h2 className="min-w-0 flex-1 break-words text-base font-semibold sm:text-lg">
+        <h2 className="min-w-0 flex-1 wrap-break-words text-base font-semibold sm:text-lg">
           {data.title}
         </h2>
 
@@ -36,7 +36,7 @@ export default function NoteCard({ data }) {
       </div>
 
       {/* Note Content */}
-      <p className="line-clamp-3 break-words text-sm leading-relaxed text-muted-foreground">
+      <p className="line-clamp-3 wrap-break-words text-sm leading-relaxed text-muted-foreground">
         {data.content}
       </p>
 

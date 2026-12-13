@@ -1,7 +1,7 @@
 
 import { Plus, Search } from "lucide-react";
 
-export default function TopBar() {
+export default function TopBar({setIsCreateOpen}) {
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 
@@ -36,6 +36,9 @@ export default function TopBar() {
         {/* New Note Button */}
         <button
           type="button"
+          onClick={()=>{
+            setIsCreateOpen(true)
+          }}
           className="flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 sm:px-4 sm:py-2.5"
         >
           <Plus size={18} />
