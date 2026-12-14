@@ -1,12 +1,15 @@
+import Button from "./Button";
 import NoteCard from "./NoteCard";
-
+import { LoaderCircle } from "lucide-react"
 export default function NotesGrid({ notes, loading }) {
   if (loading) {
     return (
       <div className="flex min-h-60 items-center justify-center">
         <div className="flex items-center gap-3 text-lg font-semibold">
-          <span className="size-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <span className="text-muted-foreground">Loading notes...</span>
+          <span className="text-muted-foreground">
+            <LoaderCircle className="animate-spin" />
+            Loading notes...
+          </span>
         </div>
       </div>
     );

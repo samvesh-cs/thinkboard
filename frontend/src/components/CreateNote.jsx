@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { X, Save, FileText,LoaderCircle } from "lucide-react";
+import { X, Save, FileText, LoaderCircle } from "lucide-react";
 import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
 
 
@@ -27,23 +27,29 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
 
     if (!isOpen) return null;
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
-        if (!title.trim() || !content.trim()){
+        if (!title.trim() || !content.trim()) {
             showError("Please fill the title and content")
             return
-        } 
+        }
         setLoading(true)
 
-        onSave({
-            title: title.trim(),
-            content: content.trim(),
-        });
-        setLoading(false)
-        setTitle("");
-        setContent("");
-        onClose();
+        try {
+            await onSave({
+                title: title.trim(),
+                content: content.trim(),
+            });
+            setLoading(false)
+            setTitle("");
+            setContent("");
+            onClose();
+        } catch (error) {
+            console.error("Note creation failed:", error);
+
+
+        }
     }
 
     // Close modal and clear fields
@@ -105,7 +111,7 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
                         <div className="w-full border rounded-lg border-border bg-background px-3 py-3 text-sm outline-none transition-colors  focus:border-primary focus:ring-1 focus:ring-primary">
 
                             <div className="space-y-2">
-                              
+
 
                                 <input
                                     id="note-title"
@@ -119,12 +125,12 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
                                     className="w-full border-b border-border bg-background px-3 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground "
                                 />
 
-                
+
                             </div>
 
                             {/* Content */}
                             <div className="flex min-h-0 flex-col gap-2">
-                            
+
 
                                 <textarea
                                     id="note-content"
@@ -154,15 +160,15 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
                             type="submit"
                             disabled={!title.trim() || !content.trim()}
                             className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
-                        >   
-                        {
-                            loading?<LoaderCircle className="animate-spin" />: <Save size={17} />
-                        }
-                           
+                        >
                             {
-                                loading?"Creating Note":"Save Note"
+                                loading ? <LoaderCircle className="animate-spin" /> : <Save size={17} />
                             }
-                            
+
+                            {
+                                loading ? "Creating Note" : "Save Note"
+                            }
+
                         </button>
                     </div>
                 </form>
