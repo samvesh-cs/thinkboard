@@ -1,4 +1,3 @@
-
 import { ArrowLeft, Pencil, Trash2, Calendar, Star } from "lucide-react";
 
 export default function NoteDetails({
@@ -24,7 +23,7 @@ export default function NoteDetails({
             <div className="mb-6 flex items-center justify-between gap-3">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-sidebar hover:text-foreground"
+                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground duration-200 transition-colors hover:text-foreground"
                 >
                     <ArrowLeft size={18} />
                     Back
@@ -33,7 +32,7 @@ export default function NoteDetails({
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => onEdit(note)}
-                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-sidebar"
+                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 text-primary"
                     >
                         <Pencil size={16} />
                         Edit
@@ -63,20 +62,24 @@ export default function NoteDetails({
 
                         {note.isFavorite && (
                             <div className="flex items-center gap-1.5 text-xs font-medium text-green-400">
-                                <Star size={15} fill="currentColor" />
-                                Favorite
+                                <Star
+                                    size={15}
+                                    fill="currentColor"
+                                    className="fill-amber-400 text-amber-400"
+                                />
+
                             </div>
                         )}
                     </div>
 
-                    <h1 className="break-words text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+                    <h1 className="wrap-break-words text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
                         {note.title}
                     </h1>
                 </div>
 
                 {/* Note Content */}
                 <div className="min-h-64 p-5 sm:p-7">
-                    <p className="whitespace-pre-wrap break-words text-sm leading-8 text-muted-foreground sm:text-base">
+                    <p className="whitespace-pre-wrap wrap-break-words text-sm leading-6 text-muted-foreground sm:text-base">
                         {note.content}
                     </p>
                 </div>

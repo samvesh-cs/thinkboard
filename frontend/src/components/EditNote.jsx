@@ -8,7 +8,7 @@ export default function EditNote({ isOpen, onClose, onSave, note }) {
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);
 
-    // Fill the form whenever a note is selected.
+    // fill the form whenever a note is selected
     useEffect(() => {
         if (isOpen && note) {
             setTitle(note.title || "");
@@ -16,7 +16,7 @@ export default function EditNote({ isOpen, onClose, onSave, note }) {
         }
     }, [isOpen, note]);
 
-    // Close the modal when Escape is pressed.
+    // Close the modal when Escape is pressed
     useEffect(() => {
         function handleKeyDown(event) {
             if (event.key === "Escape" && !loading) {
@@ -100,7 +100,7 @@ export default function EditNote({ isOpen, onClose, onSave, note }) {
                         </h2>
 
                         <p className="text-xs text-muted-foreground sm:text-sm">
-                            Make changes to your existing note.
+                            Make changes to your existing note
                         </p>
                     </div>
 

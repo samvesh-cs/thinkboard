@@ -3,7 +3,7 @@ import Note from "../models/note.model.js"
 async function getAllNotes(req, res) {
     try {
         const notes = await Note.find().sort({
-            createdAt:-1
+            createdAt: -1
         })
 
         res.status(200).json({
@@ -73,32 +73,38 @@ async function updateNote(req, res) {
         const { id } = req.params
         const { title, content } = req.body
 
-
-        const deletedNote = await Note.findByIdAndUpdate(
-            id,
-            {
-                title,
-                content
-            },
-            {
-                new: true
-            }
-        )
-
-        if (!deletedNote) {
-            return res.status(404).json({
+        if (!title?.trim() || !content?.trim()) {
+            return res.status(400).json({
                 success: false,
-                message: "Note Note Found",
-                updateNote
-
-            })
+                message: "Title and content are required",
+            });
         }
 
-        res.status(201).json({
+
+        const updatedNote = await Note.findByIdAndUpdate(
+            id,
+            {
+                title: title.trim(),
+                content: content.trim(),
+            },
+            {
+                new: true,
+                runValidators: true,
+            }
+        );
+
+        if (!updatedNote) {
+            return res.status(404).json({
+                success: false,
+                message: "Note not found",
+            });
+        }
+
+        res.status(200).json({
             success: true,
             message: "Note updated successfully",
-        })
-
+            note: updatedNote,
+        });
     } catch (error) {
         console.log("Error in updateNote controller :", error);
 
@@ -109,6 +115,7 @@ async function updateNote(req, res) {
     }
 
 }
+
 async function deleteNote(req, res) {
     try {
         const { id } = req.params
@@ -119,8 +126,6 @@ async function deleteNote(req, res) {
             return res.status(404).json({
                 success: false,
                 message: "Note Note Found",
-                updateNote
-
             })
         }
 

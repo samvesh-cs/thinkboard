@@ -1,46 +1,19 @@
-import { useState, useEffect, useContext } from "react"
+import { useEffect, useContext } from "react";
 import NotesGrid from "../components/NotesGrid.jsx";
-import CreateNote from "../components/CreateNote.jsx"
-import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
 import { NotesContext } from "../context/NotesContext.jsx";
 
-export default function NotesPage({ onDelete }) {
-
-    const { fetchNotes, handleDeleteNote } = useContext(NotesContext);
-    const { notes, setNotes, loading, setLoading } = useContext(NotesContext)
-    
-
-    
-
+export default function NotesPage({ onDelete, onOpen, onEdit }) {
+    const { fetchNotes } = useContext(NotesContext);
 
     useEffect(() => {
-        fetchNotes()
-    }, [])
-
-    async function handleDelete() {
-        try {
-            setIsDeleting(true);
-            await handleDeleteNote(data._id);
-            setIsDeleteOpen(false);
-        } catch (error) {
-            console.error("Failed to delete note:", error);
-        } finally {
-            setIsDeleting(false);
-        }
-    }
-
+        fetchNotes();
+    }, []);
 
     return (
-        <div>
-
-            <NotesGrid
-            notes={notes}
-            loading={loading}
+        <NotesGrid
             onDelete={onDelete}
-                        />
-
-
-           
-        </div>
-    )
+            onOpen={onOpen}
+            onEdit={onEdit}
+        />
+    );
 }

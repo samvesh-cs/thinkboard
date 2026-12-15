@@ -21,7 +21,17 @@ export const createNoteRequest = async (noteData) => {
 }
 
 export const deleteNoteRequest = async (id) => {
-    await api.delete(
-        `notes/${id}`
-    )
+    await api.delete(`/notes/${id}`)
+}
+
+export const updateNoteRequest = async (id, noteData) => {
+    const response = await api.put(
+        `/notes/${id}`,
+        {
+            title: noteData.title,
+            content: noteData.content,
+        }
+    );
+    return response.data.note;
+
 }
