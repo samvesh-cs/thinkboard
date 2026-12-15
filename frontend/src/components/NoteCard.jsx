@@ -1,5 +1,8 @@
 
-import { Star, Calendar, Ellipsis } from "lucide-react";
+import { Star, Calendar, Pencil, Trash } from "lucide-react";
+import { useContext, useState } from "react";
+import { NotesContext } from "../context/NotesContext";
+import DeleteConfirmation from "./DeleteConfirmation";
 
 const formatDateExact = (isoString) => {
   const date = new Date(isoString);
@@ -20,6 +23,24 @@ const formatDateExact = (isoString) => {
 };
 
 export default function NoteCard({ data }) {
+
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const { handleDeleteNote } = useContext(NotesContext);
+
+  async function handleDelete() {
+    try {
+      setIsDeleting(true);
+      await handleDeleteNote(data._id);
+      setIsDeleteOpen(false);
+    } catch (error) {
+      console.error("Failed to delete note:", error);
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   return (
     <div className="flex min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground transition-colors hover:border-primary/50 sm:p-5">
 
@@ -49,15 +70,35 @@ export default function NoteCard({ data }) {
           </span>
         </p>
 
-        <button
-          type="button"
-          aria-label="More note options"
-          className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-        >
-          <Ellipsis size={20} />
-        </button>
-      </div>
+        <div className="flex items-center">
 
+          <button
+            type="button"
+            aria-label="More note options"
+            className="shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
+          >
+            <Pencil size={20} />
+          </button>
+
+
+
+          <button
+            onClick={() => setIsDeleteOpen(true)}
+            type="button"
+            aria-label="More note options"
+            className="shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
+          >
+            <Trash size={20} />
+          </button>
+        </div>
+      </div>
+      <DeleteConfirmation
+        isOpen={isDeleteOpen}
+        onCancel={() => setIsDeleteOpen(false)}
+        onConfirm={handleDelete}
+        isDeleting={isDeleting}
+      />
     </div>
+
   );
 }

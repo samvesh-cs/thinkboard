@@ -47,12 +47,17 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
             onClose();
         } catch (error) {
             console.error("Note creation failed:", error);
+            if(error.response.status === 429){
+                showError("Too Many Request. Try Again After Sometime")
+            }else{
+                showError("Failed To Create Note")
+
+            }
 
 
         }
     }
 
-    // Close modal and clear fields
     function handleClose() {
         setTitle("");
         setContent("");
@@ -101,7 +106,6 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
                     </button>
                 </div>
 
-                {/* Form */}
                 <form
                     onSubmit={handleSubmit}
                     className="flex min-h-0 flex-1 flex-col"
@@ -128,7 +132,6 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
 
                             </div>
 
-                            {/* Content */}
                             <div className="flex min-h-0 flex-col gap-2">
 
 
@@ -146,7 +149,6 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
 
                     </div>
 
-                    {/* Footer */}
                     <div className="flex flex-col-reverse gap-2 border-t border-border p-4 sm:flex-row sm:justify-end sm:px-6">
                         <button
                             type="button"

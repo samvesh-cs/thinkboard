@@ -117,7 +117,7 @@ export default function Sidebar() {
                   `flex items-center gap-3 rounded-md px-3 py-1 text-base font-medium tracking-tight transition-colors
                   ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
                   ${isActive
-                    ? "bg-green-400/20 text-green-400"
+                    ? "bg-green-400/20 "
                     : "hover:bg-green-400/5"
                   }`
                 }

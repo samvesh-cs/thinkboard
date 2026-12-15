@@ -1,7 +1,12 @@
-import Button from "./Button";
 import NoteCard from "./NoteCard";
 import { LoaderCircle } from "lucide-react"
-export default function NotesGrid({ notes, loading }) {
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
+
+export default function NotesGrid() {
+
+  const { notes, loading } = useContext(NotesContext)
+
   if (loading) {
     return (
       <div className="flex min-h-60 items-center justify-center">
@@ -30,6 +35,7 @@ export default function NotesGrid({ notes, loading }) {
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+      
       {notes.map((note) => (
         <NoteCard key={note._id} data={note} />
       ))}
