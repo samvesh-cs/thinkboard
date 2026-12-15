@@ -2,7 +2,14 @@ import axios from "axios";
 import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
 import api from "../lib/axios.js";
 
-export const createNotes = async (noteData) => {
+export const getNotes = async () => {
+    const response = await api.get(
+        "/notes"
+    )
+    return response.data.notes;
+}
+
+export const createNoteRequest = async (noteData) => {
     const response = await api.post(
         "/notes",
         {
@@ -13,15 +20,7 @@ export const createNotes = async (noteData) => {
     return response.data.note
 }
 
-
-export const getNotes = async () => {
-    const response = await api.get(
-        "/notes"
-    )
-    return response.data.notes;
-}
-
-export const deleteNote = async (id) => {
+export const deleteNoteRequest = async (id) => {
     await api.delete(
         `notes/${id}`
     )

@@ -2,59 +2,45 @@ import { useState, useEffect, useContext } from "react"
 import NotesGrid from "../components/NotesGrid.jsx";
 import CreateNote from "../components/CreateNote.jsx"
 import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
-import { createNotes, getNotes } from "../services/notesService.js";
 import { NotesContext } from "../context/NotesContext.jsx";
-import DeleteConfirmation from "../components/DeleteConfirmation.jsx";
 
-export default function NotesPage({ isCreateOpen, setIsCreateOpen }) {
+export default function NotesPage({ onDelete }) {
 
+    const { fetchNotes, handleDeleteNote } = useContext(NotesContext);
     const { notes, setNotes, loading, setLoading } = useContext(NotesContext)
-    const [isRateLimited, setIsRateLimited] = useState(false)
+    
 
-    async function handleSave(noteData) {
-        console.log("New note:", noteData);
+    
+
+
+    useEffect(() => {
+        fetchNotes()
+    }, [])
+
+    async function handleDelete() {
         try {
-            const response = await createNotes(noteData)
-            setNotes((prevNotes) => [response, ...prevNotes])
-
-            showSuccess("Note created successfully")
+            setIsDeleting(true);
+            await handleDeleteNote(data._id);
+            setIsDeleteOpen(false);
         } catch (error) {
-            console.log("Error creating note:", error);
-            showError("Failed to create note")
+            console.error("Failed to delete note:", error);
+        } finally {
+            setIsDeleting(false);
         }
     }
 
 
-    useEffect(() => {
-        const fetchNotes = async () => {
-            try {
-                const response = await getNotes()
-                setNotes(response)
-            } catch (error) {
-                console.error("Notes Fetch Error", error);
-                showError("Failed to load notes")
-            }
-            finally {
-                setLoading(false)
-            }
-        }
-        fetchNotes()
-    }, [])
-
     return (
         <div>
-            <NotesGrid  />
 
-            {
-                isRateLimited &&
-                showInfo("You have too many requests in a short period. Try again in a few minutes.")
-            }
+            <NotesGrid
+            notes={notes}
+            loading={loading}
+            onDelete={onDelete}
+                        />
 
-            <CreateNote
-                isOpen={isCreateOpen}
-                onClose={() => setIsCreateOpen(false)}
-                onSave={handleSave}
-            />        
+
+           
         </div>
     )
 }

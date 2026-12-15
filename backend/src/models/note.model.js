@@ -9,6 +9,20 @@ const noteSchema = new mongoose.Schema({
         type:String,
         required:true
     },
+    isFavorite: {
+        type: Boolean,
+        default: false
+    },
+
+    isDeleted: {
+        type: Boolean,
+        default: false
+    },
+
+    deletedAt: {
+        type: Date,
+        default: null
+    }
 },{timestamps:true})
 
 const Note = mongoose.model("Note",noteSchema)

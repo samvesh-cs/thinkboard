@@ -3,7 +3,7 @@ import { LoaderCircle } from "lucide-react"
 import { useContext } from "react";
 import { NotesContext } from "../context/NotesContext";
 
-export default function NotesGrid() {
+export default function NotesGrid({ onDelete }) {
 
   const { notes, loading } = useContext(NotesContext)
 
@@ -34,10 +34,20 @@ export default function NotesGrid() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-      
+    <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4">
+
       {notes.map((note) => (
-        <NoteCard key={note._id} data={note} />
+
+        <div
+          key={note._id}
+          className="mb-4 break-inside-avoid"
+        >
+
+          <NoteCard
+            data={note}
+            onDelete={onDelete}
+          />
+        </div>
       ))}
     </div>
   );

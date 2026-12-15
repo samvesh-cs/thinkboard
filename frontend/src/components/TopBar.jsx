@@ -2,7 +2,7 @@
 import { Plus, Search } from "lucide-react";
 import Button from "./Button";
 
-export default function TopBar({ setIsCreateOpen }) {
+export default function TopBar({ onNewNote }) {
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
 
@@ -34,7 +34,9 @@ export default function TopBar({ setIsCreateOpen }) {
           />
         </div>
 
-        <Button setIsCreateOpen={setIsCreateOpen} />
+        <Button
+          onNewNote={onNewNote}
+        />
 
       </div>
     </div>
