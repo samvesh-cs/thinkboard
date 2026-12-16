@@ -11,22 +11,23 @@ import {
     toggleFavourite,
     updateNote
 } from "../controllers/notes.controller.js"
+import asyncHandler from "../utils/asyncHandler.js"
 
 const router = Router()
 
-router.get("/", getAllNotes)
-router.get("/favourites", getFavouriteNotes)
-router.get("/trash", getTrashNotes)
-router.get("/:id", getNoteById)
+router.get("/", asyncHandler(getAllNotes))
+router.get("/favourites", asyncHandler(getFavouriteNotes))
+router.get("/trash", asyncHandler(getTrashNotes))
+router.get("/:id", asyncHandler(getNoteById))
 
-router.post("/", createNote)
+router.post("/", asyncHandler(createNote))
 
-router.put("/:id", updateNote)
+router.put("/:id", asyncHandler(updateNote))
 
-router.delete("/:id", deleteNote)
-router.delete("/:id/permanent", permanentlyDeleteNote);
+router.delete("/:id", asyncHandler(deleteNote))
+router.delete("/:id/permanent", asyncHandler(permanentlyDeleteNote));
 
-router.patch("/:id",toggleFavourite )
-router.patch("/:id/restore", restoreNote);
+router.patch("/:id",asyncHandler(toggleFavourite) )
+router.patch("/:id/restore", asyncHandler(restoreNote));
 
 export default router
