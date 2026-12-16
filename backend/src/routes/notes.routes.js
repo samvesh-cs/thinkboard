@@ -27,7 +27,7 @@ router.put("/:id", asyncHandler(updateNote))
 router.delete("/:id", asyncHandler(deleteNote))
 router.delete("/:id/permanent", asyncHandler(permanentlyDeleteNote));
 
-router.patch("/:id",asyncHandler(toggleFavourite) )
+router.patch("/:id/favourite",asyncHandler(toggleFavourite) )
 router.patch("/:id/restore", asyncHandler(restoreNote));
 
 export default router

@@ -1,9 +1,11 @@
 const asyncHandler = (requestHandler) => {
-    return (req, res, next) => {
-        Promise.resolve()
-            .then(() => requestHandler(req, res, next))
-            .catch(next);
-    };
+  return async (req, res, next) => {
+    try {
+      await requestHandler(req, res, next);
+    } catch (error) {
+      next(error);
+    }
+  };
 };
 
 export default asyncHandler;

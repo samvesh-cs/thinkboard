@@ -20,7 +20,10 @@ export function NotesProvider({ children }) {
       setNotes(response);
     } catch (error) {
       console.error("Notes Fetch Error", error);
-      showError("Failed to load notes");
+
+      if (error.response?.status !== 429) {
+        showError("Failed to load notes");
+      }
     } finally {
       setLoading(false);
     }
@@ -52,7 +55,7 @@ export function NotesProvider({ children }) {
       showError("Failed to delete the note");
     }
   }
-  
+
   async function updateNote(id, noteData) {
     try {
       const updatedNote = await updateNoteRequest(id, noteData);

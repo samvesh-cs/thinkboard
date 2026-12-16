@@ -72,7 +72,9 @@ export default function Sidebar() {
             className={`${isCollapsed ? "lg:hidden" : ""} whitespace-nowrap text-xl font-bold flex min-w-0 items-center gap-2`}
           >
             <span className="shrink-0 text-3xl font-bold text-green-400">
-              TB
+
+              <img className="h-10 w-auto hover:scale-105 duration-200 object-contain transition-opacity hover:opacity-80"
+                src="/Thinkboard-favicon.png" alt="" />
             </span>
             Thinkboard
           </span>

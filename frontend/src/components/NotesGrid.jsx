@@ -31,17 +31,15 @@ export default function NotesGrid({ onDelete, onOpen, onEdit }) {
   }
 
   return (
-    <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
       {notes.map((note) => (
-        <div key={note._id} className="mb-4 break-inside-avoid">
-          
-          <NoteCard
-            data={note}
-            onDelete={onDelete}
-            onOpen={onOpen}
-            onEdit={onEdit}
-          />
-        </div>
+        <NoteCard
+          key={note._id}
+          data={note}
+          onDelete={onDelete}
+          onOpen={onOpen}
+          onEdit={onEdit}
+        />
       ))}
     </div>
   );
