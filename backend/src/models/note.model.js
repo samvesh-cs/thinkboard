@@ -1,13 +1,13 @@
 import mongoose from "mongoose";
 
 const noteSchema = new mongoose.Schema({
-    title:{
-        type:String,
-        required:true
+    title: {
+        type: String,
+        required: true
     },
-    content:{
-        type:String,
-        required:true
+    content: {
+        type: String,
+        required: true
     },
     isFavorite: {
         type: Boolean,
@@ -23,8 +23,19 @@ const noteSchema = new mongoose.Schema({
         type: Date,
         default: null
     }
-},{timestamps:true})
+}, { timestamps: true })
 
-const Note = mongoose.model("Note",noteSchema)
+
+noteSchema.index(
+    { deletedAt: 1 },
+    {
+        expireAfterSeconds: 7 * 24 * 60 * 60,
+        partialFilterExpression: {
+            isDeleted: true
+        }
+    }
+);
+
+const Note = mongoose.model("Note", noteSchema)
 
 export default Note
