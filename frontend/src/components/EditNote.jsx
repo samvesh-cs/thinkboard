@@ -2,8 +2,12 @@
 import { useEffect, useState } from "react";
 import { X, Save, LoaderCircle } from "lucide-react";
 import { showError } from "../utils/toast.jsx";
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
 
-export default function EditNote({ isOpen, onClose, onSave, note }) {
+export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
+
+    const { updateNote } = useContext(NotesContext);
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);
@@ -46,12 +50,13 @@ export default function EditNote({ isOpen, onClose, onSave, note }) {
         setLoading(true);
 
         try {
-            await onSave({
+            const updatedNote = await updateNote(note._id, {
                 _id: note._id,
                 title: title.trim(),
                 content: content.trim(),
             });
 
+            setSelectedNote(updatedNote);
             onClose();
         } catch (error) {
             console.error("Note update failed:", error);

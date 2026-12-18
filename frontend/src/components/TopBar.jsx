@@ -1,12 +1,11 @@
 
-import { Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import Button from "./Button";
 
 export default function TopBar({ onNewNote }) {
   return (
-    <div className="mb-5 flex flex-col gap-4 sm:mb-8 lg:flex-row lg:items-center lg:justify-between">
+    <div className="mb-5 flex flex-col gap-4 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
 
-      {/* Heading */}
       <div className="min-w-0">
         <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
           All Notes
@@ -17,10 +16,8 @@ export default function TopBar({ onNewNote }) {
         </p>
       </div>
 
-      {/* Search and New Note */}
       <div className="flex w-full items-center gap-2 sm:gap-3 lg:w-auto">
 
-        {/* Search Input */}
         <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border bg-card px-3 py-2 transition-colors focus-within:border-primary lg:w-64 lg:flex-none">
           <Search
             size={18}

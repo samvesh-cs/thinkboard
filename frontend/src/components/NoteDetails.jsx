@@ -1,11 +1,16 @@
 import { ArrowLeft, Pencil, Trash2, Calendar, Star } from "lucide-react";
-
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
 export default function NoteDetails({
     note,
     onBack,
     onEdit,
     onDelete,
+    onFavoriteUpdate
 }) {
+
+    const { toggleFavorite } = useContext(NotesContext);
+
     if (!note) return null;
 
     const formattedDate = note.createdAt
@@ -60,16 +65,30 @@ export default function NoteDetails({
                             <span>{formattedDate}</span>
                         </div>
 
-                        {note.isFavorite && (
-                            <div className="flex items-center gap-1.5 text-xs font-medium text-green-400">
-                                <Star
-                                    size={15}
-                                    fill="currentColor"
-                                    className="fill-amber-400 text-amber-400"
-                                />
 
-                            </div>
-                        )}
+                        <button
+                            type="button"
+                            onClick={async () => {
+                                const updatedNote = await toggleFavorite(note._id);
+                                onFavoriteUpdate(updatedNote);
+                            }}
+                            aria-label={
+                                note.isFavorite
+                                    ? "Remove from favourites"
+                                    : "Add to favourites"
+                            }
+                            className="shrink-0 rounded-md p-1 text-muted-foreground transition hover:text-amber-400 active:scale-95"
+                        >
+                            <Star
+                                size={20}
+
+                                className={`cursor-pointer transition-colors ${note.isFavorite
+                                    ? "fill-amber-400 text-amber-400"
+                                    : "text-muted-foreground"
+                                    }`}
+
+                            />
+                        </button>
                     </div>
 
                     <h1 className="wrap-break-words text-2xl font-semibold leading-tight text-foreground sm:text-3xl">

@@ -3,8 +3,12 @@ import { useEffect, useState } from "react";
 import { X, Save, FileText, LoaderCircle } from "lucide-react";
 import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
 
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
 
-export default function CreateNote({ isOpen, onClose, onSave }) {
+export default function CreateNote({ isOpen, onClose, }) {
+
+    const { createNote } = useContext(NotesContext);
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);
@@ -37,7 +41,7 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
         setLoading(true)
 
         try {
-            await onSave({
+            await createNote({
                 title: title.trim(),
                 content: content.trim(),
             });
@@ -47,9 +51,9 @@ export default function CreateNote({ isOpen, onClose, onSave }) {
             onClose();
         } catch (error) {
             console.error("Note creation failed:", error);
-            if(error.response.status === 429){
+            if (error.response.status === 429) {
                 showError("Too Many Request. Try Again After Sometime")
-            }else{
+            } else {
                 showError("Failed To Create Note")
 
             }

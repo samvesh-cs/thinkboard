@@ -1,10 +1,15 @@
-import axios from "axios";
-import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
 import api from "../lib/axios.js";
 
 export const getNotes = async () => {
     const response = await api.get(
         "/notes"
+    )
+    return response.data.notes;
+}
+
+export const getFavoriteNotes = async () => {
+    const response = await api.get(
+        "/notes/favourites"
     )
     return response.data.notes;
 }
@@ -35,3 +40,9 @@ export const updateNoteRequest = async (id, noteData) => {
     return response.data.note;
 
 }
+
+export const toggleFavoriteRequest = async (id) => {
+    const response = await api.patch(`/notes/${id}/favourite`);
+
+    return response.data.note;
+};

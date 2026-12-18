@@ -1,10 +1,33 @@
-import {Router,Routes} from "react-router"
+import { Routes, Route } from "react-router";
 
-export default function AppRoutes() {
+import NotesPage from "../pages/NotesPage.jsx";
+import FavoritesPage from "../pages/FavoritesPage.jsx";
+
+export default function AppRoutes({ onOpen, onEdit, onDelete,onNewNote }) {
   return (
-    <div>
-        <Router>
-        </Router>
-    </div>
-  )
+    <Routes>
+      <Route
+        path="/"
+        element={
+          <NotesPage
+            onOpen={onOpen}
+            onEdit={onEdit}
+            onDelete={onDelete}
+            onNewNote={onNewNote}
+          />
+        }
+      />
+
+      <Route
+        path="/favourites"
+        element={
+          <FavoritesPage
+            onOpen={onOpen}
+            onEdit={onEdit}
+            onDelete={onDelete}
+          />
+        }
+      />
+    </Routes>
+  );
 }

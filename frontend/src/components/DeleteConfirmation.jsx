@@ -1,12 +1,16 @@
-
 import { Trash2, X } from "lucide-react";
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
 
-export default function DeleteConfirmation({
-  isOpen,
-  onCancel,
-  onConfirm,
-  isDeleting = false,
-}) {
+export default function DeleteConfirmation({isOpen, onCancel, note, isDeleting = false}) {
+
+  const { deleteNote } = useContext(NotesContext);
+
+  async function handleDelete(id) {
+    await deleteNote(id);
+    onCancel();
+  }
+  
   if (!isOpen) return null;
 
   return (
@@ -54,7 +58,9 @@ export default function DeleteConfirmation({
           </button>
 
           <button
-            onClick={onConfirm}
+            onClick={() => {
+              handleDelete(note._id)
+            }}
             disabled={isDeleting}
             className="flex-1 rounded-xl bg-green-400 px-5 py-3 font-semibold text-black transition hover:bg-green-300 disabled:cursor-not-allowed disabled:opacity-50"
           >

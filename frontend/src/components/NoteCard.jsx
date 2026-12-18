@@ -1,4 +1,6 @@
 import { Star, Calendar, Pencil, Trash } from "lucide-react";
+import { useContext } from "react";
+import { NotesContext } from "../context/NotesContext";
 
 const formatDateExact = (isoString) => {
   if (!isoString) return "Date unavailable";
@@ -21,6 +23,8 @@ const formatDateExact = (isoString) => {
 };
 
 export default function NoteCard({ data, onDelete, onOpen, onEdit }) {
+
+  const { toggleFavorite } = useContext(NotesContext);
   return (
     <div
       onClick={() => onOpen(data)}
@@ -31,12 +35,29 @@ export default function NoteCard({ data, onDelete, onOpen, onEdit }) {
           {data.title}
         </h2>
 
-        {data.isFavorite && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleFavorite(data._id);
+          }}
+          aria-label={
+            data.isFavorite
+              ? "Remove from favourites"
+              : "Add to favourites"
+          }
+          className="shrink-0 rounded-md p-1 text-muted-foreground transition hover:text-amber-400"
+        >
           <Star
             size={20}
-            className="mt-0.5 shrink-0 fill-amber-400 text-amber-400"
+
+            className={`cursor-pointer transition-colors ${data.isFavorite 
+              ? "fill-amber-400 text-amber-400" 
+              : "text-muted-foreground"
+              }`}
+
           />
-        )}
+        </button>
       </div>
 
       <p className="line-clamp-3 wrap-break-words text-sm leading-relaxed text-muted-foreground">
@@ -57,7 +78,7 @@ export default function NoteCard({ data, onDelete, onOpen, onEdit }) {
               onEdit(data);
             }}
             aria-label="Edit note"
-            className="shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
+            className="cursor-pointer shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
           >
             <Pencil size={20} />
           </button>
@@ -68,8 +89,8 @@ export default function NoteCard({ data, onDelete, onOpen, onEdit }) {
               onDelete(data);
             }}
             type="button"
-            aria-label="More note options"
-            className="shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
+            aria-label="Delete note"
+            className="cursor-pointer  shrink-0 rounded-md p-1.5 text-muted-foreground transition hover:text-foreground  active:scale-95"
           >
             <Trash size={20} />
           </button>
