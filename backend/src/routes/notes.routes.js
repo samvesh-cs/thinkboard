@@ -9,7 +9,8 @@ import {
     permanentlyDeleteNote,
     restoreNote,
     toggleFavourite,
-    updateNote
+    updateNote,
+    emptyTrash
 } from "../controllers/notes.controller.js"
 import asyncHandler from "../utils/asyncHandler.js"
 
@@ -18,6 +19,9 @@ const router = Router()
 router.get("/", asyncHandler(getAllNotes))
 router.get("/favourites", asyncHandler(getFavouriteNotes))
 router.get("/trash", asyncHandler(getTrashNotes))
+
+router.delete("/trash/empty", asyncHandler(emptyTrash))
+
 router.get("/:id", asyncHandler(getNoteById))
 
 router.post("/", asyncHandler(createNote))

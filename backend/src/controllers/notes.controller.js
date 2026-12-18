@@ -187,6 +187,18 @@ async function restoreNote(req, res) {
 
 }
 
+async function emptyTrash(req, res) {
+    const result = await Note.deleteMany({
+        isDeleted: true
+    });
+
+    res.status(200).json({
+        success: true,
+        message: "Trash emptied successfully",
+        deletedCount: result.deletedCount
+    });
+}
+
 async function permanentlyDeleteNote(req, res) {
 
     const { id } = req.params
@@ -261,5 +273,6 @@ export {
     deleteNote,
     restoreNote,
     permanentlyDeleteNote,
-    toggleFavourite
+    toggleFavourite,
+    emptyTrash
 }
