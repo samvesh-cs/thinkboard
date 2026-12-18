@@ -1,11 +1,10 @@
-import { useState ,useEffect} from "react";
+import { useState ,useEffect,useContext } from "react";
 import { Toaster } from "react-hot-toast";
-import AppRoutes from "./routes/AppRoutes.jsx";
 import { useLocation } from "react-router";
-
+import { NotesContext } from "./context/NotesContext.jsx";
+import AppRoutes from "./routes/AppRoutes.jsx";
 import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
-
 import CreateNote from "./components/CreateNote.jsx";
 import DeleteConfirmation from "./components/DeleteConfirmation.jsx";
 import NoteDetails from "./components/NoteDetails.jsx";
@@ -14,13 +13,21 @@ import EditNote from "./components/EditNote.jsx";
 export default function App() {
   const [activeModal, setActiveModal] = useState(null);
   const [selectedNote, setSelectedNote] = useState(null);
+    const { deleteNote } = useContext(NotesContext);
 
   function closeModel() {
     setActiveModal(null);
     setSelectedNote(null);
   }
+
   function onNewNote() {
     setActiveModal("create")
+  }
+
+   async function handleDelete() {
+    if (!selectedNote) return;
+
+    await deleteNote(selectedNote._id);
   }
 
   const location = useLocation();
@@ -80,7 +87,7 @@ export default function App() {
       <DeleteConfirmation
         isOpen={activeModal === "delete"}
         onCancel={closeModel}
-        note={selectedNote}
+        onConfirm={handleDelete}
       />
       <Toaster />
     </div>

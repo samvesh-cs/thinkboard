@@ -23,7 +23,7 @@ export default function NotesPage({ onDelete, onOpen, onEdit, onNewNote }) {
                 icon={StickyNote}
                 title="No notes yet"
                 description="Your workspace is empty. Create your first note to get started."
-                actionLabel="Create your first note"
+                actionLabel="New Note"
                 onAction={onNewNote}
             />
         );
