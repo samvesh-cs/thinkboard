@@ -1,8 +1,9 @@
-
+import { useLocation } from "react-router";
 import { Search } from "lucide-react";
 import Button from "./Button";
 
 export default function TopBar({ onNewNote }) {
+  const location = useLocation();
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
 
@@ -30,10 +31,13 @@ export default function TopBar({ onNewNote }) {
             className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>
+        {
+          location.pathname!=="/trash" &&
 
         <Button
           onNewNote={onNewNote}
         />
+        }
 
       </div>
     </div>

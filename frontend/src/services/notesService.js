@@ -26,8 +26,9 @@ export const createNoteRequest = async (noteData) => {
 }
 
 export const deleteNoteRequest = async (id) => {
-    await api.delete(`/notes/${id}`)
-}
+    const response = await api.delete(`/notes/${id}`);
+    return response.data.note;
+};
 
 export const updateNoteRequest = async (id, noteData) => {
     const response = await api.put(
@@ -45,4 +46,18 @@ export const toggleFavoriteRequest = async (id) => {
     const response = await api.patch(`/notes/${id}/favourite`);
 
     return response.data.note;
+};
+
+export const getTrashNotes = async () => {
+    const response = await api.get("/notes/trash");
+    return response.data.notes;
+};
+
+export const restoreNoteRequest = async (id) => {
+    const response = await api.patch(`/notes/${id}/restore`);
+    return response.data.note;
+};
+
+export const permanentlyDeleteNoteRequest = async (id) => {
+    await api.delete(`/notes/${id}/permanent`);
 };

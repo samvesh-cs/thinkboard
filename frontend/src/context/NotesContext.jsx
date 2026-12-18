@@ -7,7 +7,9 @@ import {
   updateNoteRequest,
   deleteNoteRequest,
   toggleFavoriteRequest,
-
+  getTrashNotes,
+  restoreNoteRequest,
+  permanentlyDeleteNoteRequest,
 } from "../services/notesService.js";
 
 export const NotesContext = createContext(null);
@@ -15,8 +17,12 @@ export const NotesContext = createContext(null);
 export function NotesProvider({ children }) {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
+
   const [favoriteNotes, setFavoriteNotes] = useState([]);
   const [favoritesLoading, setFavoritesLoading] = useState(true);
+
+  const [trashNotes, setTrashNotes] = useState([]);
+  const [trashLoading, setTrashLoading] = useState(true);
 
   async function fetchNotes() {
     try {
@@ -53,6 +59,23 @@ export function NotesProvider({ children }) {
     }
   }
 
+  async function fetchTrashNotes() {
+    try {
+      setTrashLoading(true);
+
+      const response = await getTrashNotes();
+      setTrashNotes(response);
+    } catch (error) {
+      console.error("Trash Fetch Error:", error);
+
+      if (error.response?.status !== 429) {
+        showError("Failed to load trash");
+      }
+    } finally {
+      setTrashLoading(false);
+    }
+  }
+
   async function createNote(noteData) {
     console.log("New note:", noteData);
     try {
@@ -69,14 +92,24 @@ export function NotesProvider({ children }) {
 
   async function deleteNote(id) {
     try {
-      await deleteNoteRequest(id);
+      const deletedNote = await deleteNoteRequest(id);
 
-      setNotes((prevNotes) => prevNotes.filter((note) => note._id !== id));
+      setNotes((prevNotes) =>
+        prevNotes.filter((note) => note._id !== id)
+      );
 
-      showSuccess("Note Deleted Successfully");
+      setFavoriteNotes((prevNotes) =>
+        prevNotes.filter((note) => note._id !== id)
+      );
+
+      setTrashNotes((prevNotes) => [deletedNote, ...prevNotes]);
+      showSuccess("Note moved to trash");
+
+      return deletedNote;
     } catch (error) {
-      console.log("Error in deleting the note: ", error);
-      showError("Failed to delete the note");
+      console.error("Error deleting note:", error);
+      showError("Failed to delete note");
+      throw error;
     }
   }
 
@@ -136,26 +169,66 @@ export function NotesProvider({ children }) {
     }
   }
 
+  async function restoreNote(id) {
+    try {
+      const restoredNote = await restoreNoteRequest(id);
+
+      setTrashNotes((prevNotes) =>
+        prevNotes.filter((note) => note._id !== id)
+      );
+
+      setNotes((prevNotes) => [restoredNote, ...prevNotes]);
+
+      showSuccess("Note restored successfully");
+
+      return restoredNote;
+    } catch (error) {
+      console.error("Restore Error:", error);
+      showError("Failed to restore note");
+      throw error;
+    }
+  }
+
+  async function permanentlyDeleteNote(id) {
+    try {
+      await permanentlyDeleteNoteRequest(id);
+
+      setTrashNotes((prevNotes) =>
+        prevNotes.filter((note) => note._id !== id)
+      );
+
+      showSuccess("Note permanently deleted");
+    } catch (error) {
+      console.error("Permanent Delete Error:", error);
+      showError("Failed to permanently delete note");
+      throw error;
+    }
+  }
+
   const value = {
     notes,
     setNotes,
-
     loading,
     setLoading,
-
     favoriteNotes,
     setFavoriteNotes,
-
     favoritesLoading,
     setFavoritesLoading,
+    trashNotes,
+    setTrashNotes,
+    trashLoading,
+    setTrashLoading,
 
     fetchNotes,
     fetchFavoriteNotes,
+    fetchTrashNotes,
 
     createNote,
     updateNote,
     deleteNote,
     toggleFavorite,
+    restoreNote,
+    permanentlyDeleteNote,
 
   };
 

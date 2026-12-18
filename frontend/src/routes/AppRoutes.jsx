@@ -1,9 +1,9 @@
 import { Routes, Route } from "react-router";
-
 import NotesPage from "../pages/NotesPage.jsx";
 import FavoritesPage from "../pages/FavoritesPage.jsx";
+import TrashPage from "../pages/TrashPage.jsx";
 
-export default function AppRoutes({ onOpen, onEdit, onDelete,onNewNote }) {
+export default function AppRoutes({ onOpen, onEdit, onDelete, onNewNote }) {
   return (
     <Routes>
       <Route
@@ -27,6 +27,11 @@ export default function AppRoutes({ onOpen, onEdit, onDelete,onNewNote }) {
             onDelete={onDelete}
           />
         }
+      />
+
+      <Route
+        path="/trash"
+        element={<TrashPage />}
       />
     </Routes>
   );
