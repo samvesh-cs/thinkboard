@@ -2,9 +2,9 @@
 import { useContext, useEffect } from "react";
 import { NotesContext } from "../context/NotesContext";
 import NotesGrid from "../components/NotesGrid";
-import SkeletonLoader from "../components/SkeletonLoader";
-import EmptyState from "../components/EmptyState";
 import { Star } from "lucide-react";
+import EmptyState from "../components/EmptyState";
+import DotsLoader from "../components/DotsLoader";
 
 export default function FavoritesPage({ onDelete, onOpen, onEdit }) {
     const { favoriteNotes, fetchFavoriteNotes, favoritesLoading } = useContext(NotesContext);
@@ -14,7 +14,8 @@ export default function FavoritesPage({ onDelete, onOpen, onEdit }) {
     }, []);
 
     if (favoritesLoading) {
-        return <SkeletonLoader variant="notes-grid" />
+        return <DotsLoader message="Loading favorites..." />
+
     }
     if (!favoriteNotes || favoriteNotes.length === 0) {
         return <EmptyState

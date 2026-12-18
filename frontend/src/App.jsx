@@ -1,7 +1,7 @@
-import { useContext, useState } from "react";
+import { useState ,useEffect} from "react";
 import { Toaster } from "react-hot-toast";
-import { NotesContext } from "./context/NotesContext.jsx";
 import AppRoutes from "./routes/AppRoutes.jsx";
+import { useLocation } from "react-router";
 
 import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
@@ -20,8 +20,14 @@ export default function App() {
     setSelectedNote(null);
   }
   function onNewNote() {
-   setActiveModal("create")
+    setActiveModal("create")
   }
+
+  const location = useLocation();
+
+  useEffect(() => {
+    closeModel();
+  }, [location.pathname]);
 
   return (
     <div className="flex h-dvh overflow-hidden">
@@ -42,7 +48,7 @@ export default function App() {
           />
         ) : (
           <AppRoutes
-          onNewNote={onNewNote}
+            onNewNote={onNewNote}
             onOpen={(note) => {
               setSelectedNote(note);
               setActiveModal("details");

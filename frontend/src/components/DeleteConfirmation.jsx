@@ -2,7 +2,7 @@ import { Trash2, X } from "lucide-react";
 import { useContext } from "react";
 import { NotesContext } from "../context/NotesContext";
 
-export default function DeleteConfirmation({isOpen, onCancel, note, isDeleting = false}) {
+export default function DeleteConfirmation({ isOpen, onCancel, note, isDeleting = false }) {
 
   const { deleteNote } = useContext(NotesContext);
 
@@ -10,7 +10,7 @@ export default function DeleteConfirmation({isOpen, onCancel, note, isDeleting =
     await deleteNote(id);
     onCancel();
   }
-  
+
   if (!isOpen) return null;
 
   return (
@@ -32,9 +32,10 @@ export default function DeleteConfirmation({isOpen, onCancel, note, isDeleting =
           <X size={22} />
         </button>
 
-        <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-green-400/10 text-green-400">
+        <div className="mb-4 flex items-center h-18 w-18 mx-auto justify-center rounded-xl border border-border bg-card text-muted-foreground">
           <Trash2 size={30} strokeWidth={1.8} />
         </div>
+
 
         <div className="text-center">
           <h2 className="text-2xl font-semibold text-white">
