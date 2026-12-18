@@ -3,7 +3,14 @@ import NotesPage from "../pages/NotesPage.jsx";
 import FavoritesPage from "../pages/FavoritesPage.jsx";
 import TrashPage from "../pages/TrashPage.jsx";
 
-export default function AppRoutes({ onOpen, onEdit, onDelete, onNewNote }) {
+export default function AppRoutes({
+  onOpen,
+  onEdit,
+  onDelete,
+  onNewNote,
+  onPermanentDelete,
+  onEmptyTrash,
+}) {
   return (
     <Routes>
       <Route
@@ -31,7 +38,12 @@ export default function AppRoutes({ onOpen, onEdit, onDelete, onNewNote }) {
 
       <Route
         path="/trash"
-        element={<TrashPage />}
+        element={
+          <TrashPage
+            onPermanentDelete={onPermanentDelete}
+            onEmptyTrash={onEmptyTrash}
+          />
+        }
       />
     </Routes>
   );

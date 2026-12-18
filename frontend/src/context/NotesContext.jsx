@@ -10,6 +10,7 @@ import {
   getTrashNotes,
   restoreNoteRequest,
   permanentlyDeleteNoteRequest,
+  emptyTrashRequest,
 } from "../services/notesService.js";
 
 export const NotesContext = createContext(null);
@@ -189,6 +190,20 @@ export function NotesProvider({ children }) {
     }
   }
 
+  async function emptyTrash() {
+    try {
+      const response = await emptyTrashRequest();
+
+      setTrashNotes([]);
+
+      showSuccess(`${response.deletedCount} notes removed forever`);
+    } catch (error) {
+      console.error("Empty Trash Error:", error);
+      showError("Failed to empty the trash");
+      throw error;
+    }
+  }
+
   async function permanentlyDeleteNote(id) {
     try {
       await permanentlyDeleteNoteRequest(id);
@@ -229,6 +244,7 @@ export function NotesProvider({ children }) {
     toggleFavorite,
     restoreNote,
     permanentlyDeleteNote,
+    emptyTrash,
 
   };
 

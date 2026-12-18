@@ -1,4 +1,5 @@
-import { useState ,useEffect,useContext } from "react";
+
+import { useState, useEffect, useContext } from "react";
 import { Toaster } from "react-hot-toast";
 import { useLocation } from "react-router";
 import { NotesContext } from "./context/NotesContext.jsx";
@@ -13,7 +14,13 @@ import EditNote from "./components/EditNote.jsx";
 export default function App() {
   const [activeModal, setActiveModal] = useState(null);
   const [selectedNote, setSelectedNote] = useState(null);
-    const { deleteNote } = useContext(NotesContext);
+  const {
+    deleteNote,
+    permanentlyDeleteNote,
+    emptyTrash,
+  } = useContext(NotesContext);
+
+  const location = useLocation();
 
   function closeModel() {
     setActiveModal(null);
@@ -21,16 +28,22 @@ export default function App() {
   }
 
   function onNewNote() {
-    setActiveModal("create")
+    setActiveModal("create");
   }
 
-   async function handleDelete() {
-    if (!selectedNote) return;
+  async function handleConfirmDelete() {
+    if (activeModal === "empty-trash") {
+      await emptyTrash();
+    } else if (activeModal === "permanent-delete") {
+      if (!selectedNote) return;
+      await permanentlyDeleteNote(selectedNote._id);
+    } else if (activeModal === "delete") {
+      if (!selectedNote) return;
+      await deleteNote(selectedNote._id);
+    }
 
-    await deleteNote(selectedNote._id);
+    closeModel();
   }
-
-  const location = useLocation();
 
   useEffect(() => {
     closeModel();
@@ -39,6 +52,7 @@ export default function App() {
   return (
     <div className="flex h-dvh overflow-hidden">
       <Sidebar />
+
       <main className="flex-1 overflow-y-auto min-h-0 min-w-0 bg-background p-3 md:px-8 py-4">
         <TopBar onNewNote={onNewNote} />
 
@@ -68,6 +82,14 @@ export default function App() {
               setSelectedNote(note);
               setActiveModal("delete");
             }}
+            onPermanentDelete={(note) => {
+              setSelectedNote(note);
+              setActiveModal("permanent-delete");
+            }}
+            onEmptyTrash={() => {
+              setSelectedNote(null);
+              setActiveModal("empty-trash");
+            }}
           />
         )}
       </main>
@@ -85,10 +107,36 @@ export default function App() {
       />
 
       <DeleteConfirmation
-        isOpen={activeModal === "delete"}
+        isOpen={
+          activeModal === "delete" ||
+          activeModal === "permanent-delete" ||
+          activeModal === "empty-trash"
+        }
         onCancel={closeModel}
-        onConfirm={handleDelete}
+        onConfirm={handleConfirmDelete}
+        title={
+          activeModal === "empty-trash"
+            ? "Empty Trash?"
+            : activeModal === "permanent-delete"
+              ? "Delete Permanently?"
+              : "Delete Note?"
+        }
+        description={
+          activeModal === "empty-trash"
+            ? "All trashed notes will be permanently deleted. This action cannot be undone."
+            : activeModal === "permanent-delete"
+              ? "This note will be permanently deleted and cannot be recovered."
+              : "This note will be moved to Trash, where you can restore it later."
+        }
+        confirmLabel={
+          activeModal === "empty-trash"
+            ? "Empty Trash"
+            : activeModal === "permanent-delete"
+              ? "Delete Forever"
+              : "Delete"
+        }
       />
+
       <Toaster />
     </div>
   );

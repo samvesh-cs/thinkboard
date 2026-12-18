@@ -1,67 +1,65 @@
-import { useEffect, useContext, useState } from "react";
+import { useEffect, useContext } from "react";
 import { NotesContext } from "../context/NotesContext.jsx";
 import { Trash2 } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
 import NotesGrid from "../components/NotesGrid.jsx";
-import DeleteConfirmation from "../components/DeleteConfirmation.jsx";
 
-export default function TrashPage() {
-  const {
-    trashNotes,
-    trashLoading,
-    fetchTrashNotes,
-    restoreNote,
-    permanentlyDeleteNote,
-  } = useContext(NotesContext);
+export default function TrashPage({ onPermanentDelete, onEmptyTrash }) {
+    const {
+        trashNotes,
+        trashLoading,
+        fetchTrashNotes,
+        restoreNote,
+    } = useContext(NotesContext);
 
-  const [noteToDelete, setNoteToDelete] = useState(null);
+    useEffect(() => {
+        fetchTrashNotes();
+    }, []);
 
-  useEffect(() => {
-    fetchTrashNotes();
-  }, []);
+    if (trashLoading) {
+        return <DotsLoader message="Loading trash..." />;
+    }
 
-  function closeDeleteModal() {
-    setNoteToDelete(null);
-  }
+    if (!trashNotes || trashNotes.length === 0) {
+        return (
+            <EmptyState
+                icon={Trash2}
+                title="Trash is empty"
+                description="Notes you delete will appear here. You can restore them or permanently delete them."
+            />
+        );
+    }
 
-  async function handlePermanentDelete() {
-    if (!noteToDelete) return;
-
-    await permanentlyDeleteNote(noteToDelete._id);
-  }
-
-  if (trashLoading) {
-    return <DotsLoader message="Loading trash..." />;
-  }
-
-  if (!trashNotes || trashNotes.length === 0) {
     return (
-      <EmptyState
-        icon={Trash2}
-        title="Trash is empty"
-        description="Notes you delete will appear here. You can restore them or permanently delete them."
-      />
+        <div className="space-y-5">
+            <div className="flex items-center justify-between gap-3">
+                <div>
+                    <h2 className="text-lg font-semibold text-foreground">
+                        Trash
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                        {trashNotes.length} deleted{" "}
+                        {trashNotes.length === 1 ? "note" : "notes"}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={onEmptyTrash}
+                    className="flex items-center gap-2 rounded-lg border border-red-400/20 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-400/10"
+                >
+                    <Trash2 size={16} />
+                    Empty Trash
+                </button>
+            </div>
+
+            <NotesGrid
+                notes={trashNotes}
+                variant="trash"
+                onRestore={restoreNote}
+                onDelete={onPermanentDelete}
+            />
+        </div>
     );
-  }
-
-  return (
-    <>
-      <NotesGrid
-        notes={trashNotes}
-        variant="trash"
-        onRestore={restoreNote}
-        onDelete={setNoteToDelete}
-      />
-
-      <DeleteConfirmation
-        isOpen={Boolean(noteToDelete)}
-        onCancel={closeDeleteModal}
-        onConfirm={handlePermanentDelete}
-        title="Delete Permanently?"
-        description="This note will be permanently deleted and cannot be recovered. Are you sure?"
-        confirmLabel="Delete Forever"
-      />
-    </>
-  );
 }
