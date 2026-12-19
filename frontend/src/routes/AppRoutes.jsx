@@ -4,6 +4,7 @@ import FavoritesPage from "../pages/FavoritesPage.jsx";
 import TrashPage from "../pages/TrashPage.jsx";
 
 export default function AppRoutes({
+  searchQuery,
   onOpen,
   onEdit,
   onDelete,
@@ -17,6 +18,7 @@ export default function AppRoutes({
         path="/"
         element={
           <NotesPage
+            searchQuery={searchQuery}
             onOpen={onOpen}
             onEdit={onEdit}
             onDelete={onDelete}
@@ -29,6 +31,7 @@ export default function AppRoutes({
         path="/favorites"
         element={
           <FavoritesPage
+            searchQuery={searchQuery}
             onOpen={onOpen}
             onEdit={onEdit}
             onDelete={onDelete}
@@ -40,6 +43,7 @@ export default function AppRoutes({
         path="/trash"
         element={
           <TrashPage
+            searchQuery={searchQuery}
             onPermanentDelete={onPermanentDelete}
             onEmptyTrash={onEmptyTrash}
           />

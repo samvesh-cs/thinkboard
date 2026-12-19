@@ -2,7 +2,11 @@ import { useLocation } from "react-router";
 import { Search } from "lucide-react";
 import Button from "./Button";
 
-export default function TopBar({ onNewNote }) {
+export default function TopBar({
+  onNewNote,
+  searchQuery,
+  setSearchQuery,
+}) {
   const location = useLocation();
 
   const pageContent = {
@@ -21,12 +25,13 @@ export default function TopBar({ onNewNote }) {
   };
 
   const currentPage = pageContent[location.pathname] || pageContent["/"];
+
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
 
       <div className="min-w-0">
         <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-        {currentPage.title}
+          {currentPage.title}
         </h1>
 
         <p className="mt-1 text-sm text-muted-foreground sm:text-base">
@@ -44,6 +49,8 @@ export default function TopBar({ onNewNote }) {
 
           <input
             type="text"
+            value={searchQuery}
+            onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search notes..."
             className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />

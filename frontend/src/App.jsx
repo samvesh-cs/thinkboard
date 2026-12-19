@@ -16,6 +16,7 @@ export default function App() {
   const [modalState, setModalState] = useState(null);
   const [selectedNote, setSelectedNote] = useState(null);
   const [editOrigin, setEditOrigin] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const activeModal = modalState?.pathname === location.pathname
     ? modalState.type
@@ -63,7 +64,11 @@ export default function App() {
       <Sidebar />
 
       <main className="flex-1 overflow-y-auto min-h-0 min-w-0 bg-background p-3 md:px-8 py-4">
-        <TopBar onNewNote={onNewNote} />
+        <TopBar
+          onNewNote={onNewNote}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+        />
 
         {activeModal === "details" ? (
           <NoteDetails
@@ -81,6 +86,7 @@ export default function App() {
           />
         ) : (
           <AppRoutes
+            searchQuery={searchQuery}
             onNewNote={onNewNote}
             onOpen={(note) => {
               setSelectedNote(note);

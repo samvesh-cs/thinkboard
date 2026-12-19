@@ -5,13 +5,22 @@ import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
 import NotesGrid from "../components/NotesGrid.jsx";
 
-export default function TrashPage({ onPermanentDelete, onEmptyTrash }) {
+export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash }) {
     const {
         trashNotes,
         trashLoading,
         fetchTrashNotes,
         restoreNote,
     } = useContext(NotesContext);
+    
+    const query = searchQuery.trim().toLowerCase();
+    const filteredNotes = trashNotes.filter((note) => {
+
+        return (
+            (note.title || "").toLowerCase().includes(query) ||
+            (note.content || "").toLowerCase().includes(query)
+        );
+    });
 
     useEffect(() => {
         fetchTrashNotes();
@@ -30,24 +39,28 @@ export default function TrashPage({ onPermanentDelete, onEmptyTrash }) {
             />
         );
     }
+    if (filteredNotes.length === 0) {
+    return (
+        <EmptyState
+            icon={Trash2}
+            title="No matching notes"
+            description="Try searching with a different title or keyword."
+        />
+    );
+}
 
     return (
-        <div className="space-y-5">
+        <div className="space-y-3">
             <div className="flex items-center justify-between gap-3">
-                <div>
-                    <h2 className="text-lg font-semibold text-foreground">
-                        Trash
-                    </h2>
-                    <p className="text-sm text-muted-foreground">
-                        {trashNotes.length} deleted{" "}
-                        {trashNotes.length === 1 ? "note" : "notes"}
-                    </p>
-                </div>
+                <p className="text-base text-muted-foreground">
+                    {filteredNotes.length} deleted{" "}
+                    {filteredNotes.length === 1 ? "note" : "notes"}
+                </p>
 
                 <button
                     type="button"
                     onClick={onEmptyTrash}
-                    className="flex items-center gap-2 rounded-lg border border-red-400/20 px-3 py-2 text-sm font-medium text-red-400 transition hover:bg-red-400/10"
+                    className="flex items-center  gap-2 rounded-lg border hover:border-red-400/20 border-border px-3 py-2 text-sm font-medium text-foreground hover:text-destructive transition hover:bg-destructive/10"
                 >
                     <Trash2 size={16} />
                     Empty Trash
@@ -55,7 +68,7 @@ export default function TrashPage({ onPermanentDelete, onEmptyTrash }) {
             </div>
 
             <NotesGrid
-                notes={trashNotes}
+                notes={filteredNotes}
                 variant="trash"
                 onRestore={restoreNote}
                 onDelete={onPermanentDelete}
