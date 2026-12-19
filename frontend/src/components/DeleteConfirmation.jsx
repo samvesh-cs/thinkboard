@@ -1,5 +1,5 @@
 import { Trash2, X } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function DeleteConfirmation({
   isOpen,
@@ -10,12 +10,27 @@ export default function DeleteConfirmation({
   confirmLabel = "Delete",
 }) {
   const [isDeleting, setIsDeleting] = useState(false);
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (event.key === "Escape" && !isDeleting) {
+        onCancel();
+      }
+    }
+
+    if (isOpen) {
+      window.addEventListener("keydown", handleKeyDown);
+    }
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isOpen, isDeleting, onCancel]);
 
   async function handleConfirm() {
     try {
       setIsDeleting(true);
       await onConfirm();
-      onCancel();
+    
     } catch (error) {
       console.error("Delete confirmation error:", error);
     } finally {
@@ -28,9 +43,17 @@ export default function DeleteConfirmation({
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-      onClick={onCancel}
+      onClick={() => {
+        if (!isDeleting) {
+          onCancel();
+        }
+      }}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="delete-dialog-title"
+        aria-describedby="delete-dialog-description"
         className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-7 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -48,11 +71,15 @@ export default function DeleteConfirmation({
         </div>
 
         <div className="text-center">
-          <h2 className="text-2xl font-semibold text-primary">
+          <h2
+            id="delete-dialog-title"
+            className="text-2xl font-semibold text-foreground">
             {title}
           </h2>
 
-          <p className="mt-3 text-sm leading-6 text-gray-400">
+          <p
+            id="delete-dialog-description"
+            className="mt-3 text-sm leading-6 text-gray-400">
             {description}
           </p>
         </div>
@@ -69,7 +96,7 @@ export default function DeleteConfirmation({
           <button
             onClick={handleConfirm}
             disabled={isDeleting}
-            className="flex-1 rounded-xl bg-green-400 px-5 py-3 font-semibold text-black transition hover:bg-green-300 disabled:cursor-not-allowed disabled:opacity-50"
+           className="flex-1 rounded-xl bg-destructive px-5 py-3 font-semibold text-white transition hover:bg-destructive/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isDeleting ? "Deleting..." : confirmLabel}
           </button>

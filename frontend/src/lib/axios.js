@@ -2,11 +2,10 @@ import axios from "axios";
 import { showError } from "../utils/toast.jsx";
 
 const api = axios.create({
-    baseURL:"http://localhost:5000/api",
-    withCredentials:true
-})
+    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+    withCredentials: true,
+});
 
-// Runs when response is received
 api.interceptors.response.use(
     (response) => response,
 
@@ -22,4 +21,4 @@ api.interceptors.response.use(
     }
 );
 
-export default api
+export default api;

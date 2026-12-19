@@ -69,8 +69,12 @@ export default function NoteDetails({
                         <button
                             type="button"
                             onClick={async () => {
-                                const updatedNote = await toggleFavorite(note._id);
-                                onFavoriteUpdate(updatedNote);
+                                try {
+                                    const updatedNote = await toggleFavorite(note._id);
+                                    onFavoriteUpdate(updatedNote);
+                                } catch (error) {
+                                    // error already handled by NotesContext
+                                }
                             }}
                             aria-label={
                                 note.isFavorite

@@ -14,8 +14,8 @@ export default function CreateNote({ isOpen, onClose, }) {
 
     useEffect(() => {
         function handleKeyDown(event) {
-            if (event.key === "Escape") {
-                onClose();
+            if (event.key === "Escape" && !loading) {
+                handleClose();
             }
         }
 
@@ -26,7 +26,7 @@ export default function CreateNote({ isOpen, onClose, }) {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, [isOpen, onClose]);
+    }, [isOpen, loading]);
 
     if (!isOpen) return null;
 
@@ -59,6 +59,8 @@ export default function CreateNote({ isOpen, onClose, }) {
     }
 
     function handleClose() {
+        if (loading) return;
+
         setTitle("");
         setContent("");
         onClose();
@@ -68,7 +70,7 @@ export default function CreateNote({ isOpen, onClose, }) {
         <div
             className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-0 backdrop-blur-sm sm:p-4"
             onMouseDown={(event) => {
-                if (event.target === event.currentTarget) {
+                if (event.target === event.currentTarget && !loading) {
                     handleClose();
                 }
             }}
@@ -99,6 +101,7 @@ export default function CreateNote({ isOpen, onClose, }) {
                     <button
                         type="button"
                         onClick={handleClose}
+                        disabled={loading}
                         aria-label="Close create note"
                         className="rounded-lg p-2 text-muted-foreground transition-colors hover:bg-sidebar hover:text-foreground"
                     >
@@ -153,6 +156,7 @@ export default function CreateNote({ isOpen, onClose, }) {
                         <button
                             type="button"
                             onClick={handleClose}
+                            disabled={loading}
                             className="w-full rounded-lg border border-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-accent sm:w-auto"
                         >
                             Cancel
@@ -160,7 +164,7 @@ export default function CreateNote({ isOpen, onClose, }) {
 
                         <button
                             type="submit"
-                            disabled={!title.trim() || !content.trim()}
+                            disabled={loading || !title.trim() || !content.trim()}
                             className="flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         >
                             {

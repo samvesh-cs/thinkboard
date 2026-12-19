@@ -9,7 +9,7 @@ export default function EmptyState({
   return (
     <div className="flex min-h-64 flex-col items-center justify-center px-4 text-center">
       {Icon && (
-        <div className="mb-4 flex items-center justify-center rounded-2xl border border-border bg-card p-4 text-muted-foreground">
+        <div className="mb-4 flex items-center justify-center rounded-xl border border-border bg-card p-4 text-muted-foreground">
           <Icon size={28} />
         </div>
       )}
