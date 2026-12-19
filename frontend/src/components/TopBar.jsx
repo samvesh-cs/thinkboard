@@ -4,16 +4,33 @@ import Button from "./Button";
 
 export default function TopBar({ onNewNote }) {
   const location = useLocation();
+
+  const pageContent = {
+    "/": {
+      title: "All Notes",
+      subtitle: "Your ideas, thoughts and plans all in one place.",
+    },
+    "/favorites": {
+      title: "Favourites",
+      subtitle: "All the notes you've marked as favourites.",
+    },
+    "/trash": {
+      title: "Trash",
+      subtitle: "Manage your deleted notes.",
+    },
+  };
+
+  const currentPage = pageContent[location.pathname] || pageContent["/"];
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-6 lg:flex-row lg:items-center lg:justify-between">
 
       <div className="min-w-0">
         <h1 className="text-2xl font-bold text-foreground sm:text-3xl">
-          All Notes
+        {currentPage.title}
         </h1>
 
         <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-          Your ideas, thoughts and plans all in one place.
+          {currentPage.subtitle}
         </p>
       </div>
 
@@ -32,11 +49,11 @@ export default function TopBar({ onNewNote }) {
           />
         </div>
         {
-          location.pathname!=="/trash" &&
+          location.pathname !== "/trash" &&
 
-        <Button
-          onNewNote={onNewNote}
-        />
+          <Button
+            onNewNote={onNewNote}
+          />
         }
 
       </div>

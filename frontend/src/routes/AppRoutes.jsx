@@ -26,7 +26,7 @@ export default function AppRoutes({
       />
 
       <Route
-        path="/favourites"
+        path="/favorites"
         element={
           <FavoritesPage
             onOpen={onOpen}

@@ -21,7 +21,7 @@ const navItems = [
   {
     title: "Favourite",
     icon: <Star size={20} />,
-    to: "/favourites",
+    to: "/favorites",
   },
   {
     title: "Trash",
