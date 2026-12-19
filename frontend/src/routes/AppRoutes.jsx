@@ -2,6 +2,7 @@ import { Routes, Route } from "react-router";
 import NotesPage from "../pages/NotesPage.jsx";
 import FavoritesPage from "../pages/FavoritesPage.jsx";
 import TrashPage from "../pages/TrashPage.jsx";
+import NotFound from "../pages/NotFound.jsx";
 
 export default function AppRoutes({
   searchQuery,
@@ -49,6 +50,7 @@ export default function AppRoutes({
           />
         }
       />
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

@@ -1,6 +1,8 @@
 import { ArrowLeft, Pencil, Trash2, Calendar, Star } from "lucide-react";
 import { useContext } from "react";
 import { NotesContext } from "../context/NotesContext.js";
+import { formatDate } from "../utils/formatDate.js";
+
 export default function NoteDetails({
     note,
     onBack,
@@ -13,13 +15,7 @@ export default function NoteDetails({
 
     if (!note) return null;
 
-    const formattedDate = note.createdAt
-        ? new Date(note.createdAt).toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-        })
-        : "Date unavailable";
+    const formattedDate = formatDate(note.createdAt);
 
     return (
         <div className="mx-auto w-full max-w-4xl">

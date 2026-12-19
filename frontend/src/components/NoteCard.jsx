@@ -1,14 +1,6 @@
 import { Star, Calendar, Pencil, Trash, RotateCcw } from "lucide-react";
+import { formatDate } from "../utils/formatDate.js";
 
-const formatDate = (isoString) => {
-  if (!isoString) return "Date unavailable";
-
-  return new Date(isoString).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
 
 export default function NoteCard({
   data,

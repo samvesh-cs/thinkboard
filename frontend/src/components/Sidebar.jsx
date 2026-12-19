@@ -71,7 +71,7 @@ export default function Sidebar() {
           <span
             className={`${isCollapsed ? "lg:hidden" : ""} whitespace-nowrap text-xl font-bold flex min-w-0 items-center gap-2`}
           >
-            <span className="shrink-0 text-3xl font-bold text-green-400">
+            <span className="shrink-0 text-3xl font-bold text-primary">
 
               <img className="h-10 w-auto hover:scale-105 duration-200 object-contain transition-opacity hover:opacity-80"
                 src="/Thinkboard-favicon.png" alt="" />
@@ -119,8 +119,8 @@ export default function Sidebar() {
                   `flex items-center gap-3 rounded-md px-3 py-1 text-base font-medium tracking-tight transition-colors
                   ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
                   ${isActive
-                    ? "bg-green-400/20 "
-                    : "hover:bg-green-400/5"
+                    ? "bg-primary/20 "
+                    : "hover:bg-primary/5"
                   }`
                 }
               >
@@ -140,7 +140,7 @@ export default function Sidebar() {
             type="button"
             title={isCollapsed ? "Account" : undefined}
             onClick={() => setIsMobileOpen(false)}
-            className={`flex items-center gap-3 rounded-md px-3 py-2 text-base font-medium transition-colors hover:bg-green-400/5
+            className={`flex items-center gap-3 rounded-md px-3 py-2 text-base font-medium transition-colors hover:bg-primary/5
               ${isCollapsed ? "lg:justify-center lg:px-2" : ""}`}
           >
             <User size={20} />

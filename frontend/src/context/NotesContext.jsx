@@ -31,8 +31,6 @@ export function NotesProvider({ children }) {
       const response = await getNotes();
       setNotes(response);
     } catch (error) {
-      console.error("Notes Fetch Error", error);
-
       if (error.response?.status !== 429) {
         showError("Failed to load notes");
       }
@@ -47,8 +45,6 @@ export function NotesProvider({ children }) {
       const response = await getFavoriteNotes();
       setFavoriteNotes(response);
     } catch (error) {
-      console.error("Favorites Fetch Error:", error);
-
       if (error.response?.status !== 429) {
         showError("Failed to load favorite notes");
       }
@@ -63,8 +59,6 @@ export function NotesProvider({ children }) {
       const response = await getTrashNotes();
       setTrashNotes(response);
     } catch (error) {
-      console.error("Trash Fetch Error:", error);
-
       if (error.response?.status !== 429) {
         showError("Failed to load trash");
       }
@@ -82,7 +76,6 @@ export function NotesProvider({ children }) {
       showSuccess("Note created successfully");
       return response
     } catch (error) {
-      console.log("Error creating note:", error);
       throw error
     }
   }
@@ -104,8 +97,6 @@ export function NotesProvider({ children }) {
 
       return deletedNote;
     } catch (error) {
-      console.error("Error deleting note:", error);
-
       if (error.response?.status !== 429) {
         showError("Failed to delete note");
       }
@@ -134,7 +125,6 @@ export function NotesProvider({ children }) {
 
       return updatedNote;
     } catch (error) {
-      console.log("Error updating note: ", error);
       throw error;
     }
   }
@@ -167,8 +157,6 @@ export function NotesProvider({ children }) {
 
       return updatedNote
     } catch (error) {
-      console.error("Error toggling favourite:", error);
-
       if (error.response?.status !== 429) {
         showError("Failed to update favourite");
       }
@@ -201,7 +189,6 @@ export function NotesProvider({ children }) {
 
       return restoredNote;
     } catch (error) {
-      console.error("Restore Error:", error);
       if (error.response?.status !== 429) {
         showError("Failed to restore note");
       }
@@ -217,7 +204,6 @@ export function NotesProvider({ children }) {
 
       showSuccess(`${response.deletedCount} notes removed forever`);
     } catch (error) {
-      console.error("Empty Trash Error:", error);
       if (error.response?.status !== 429) {
         showError("Failed to empty the trash");
       }
@@ -235,7 +221,6 @@ export function NotesProvider({ children }) {
 
       showSuccess("Note permanently deleted");
     } catch (error) {
-      console.error("Permanent Delete Error:", error);
       if (error.response?.status !== 429) {
         showError("Failed to permanently delete note");
       }
