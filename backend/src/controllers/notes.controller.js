@@ -61,10 +61,11 @@ async function createNote(req, res) {
         typeof title !== "string" ||
         typeof content !== "string" ||
         !title.trim() ||
-        !content.trim()
+        !content.trim() ||
+        title.trim().length > 100 ||
+        content.trim().length > 10000
     ) {
-        throw new AppError("Valid title and content are required", 400)
-
+        throw new AppError("Title must be at most 100 characters and content at most 10,000 characters", 400);
     }
 
     const note = await Note.create({
@@ -92,10 +93,11 @@ async function updateNote(req, res) {
         typeof title !== "string" ||
         typeof content !== "string" ||
         !title.trim() ||
-        !content.trim()
+        !content.trim() ||
+        title.trim().length > 100 ||
+        content.trim().length > 10000
     ) {
-        throw new AppError("Title and content are required", 400)
-
+        throw new AppError("Title must be at most 100 characters and content at most 10,000 characters", 400);
     }
 
     const updatedNote = await Note.findOneAndUpdate(

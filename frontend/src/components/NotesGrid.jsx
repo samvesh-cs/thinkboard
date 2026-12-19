@@ -13,19 +13,21 @@ export default function NotesGrid({
   const { toggleFavorite } = useContext(NotesContext);
 
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+    <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
       {notes.map((note) => (
-        <NoteCard
-          key={note._id}
-          data={note}
-          variant={variant}
-          onDelete={onDelete}
-          onOpen={onOpen}
-          onEdit={onEdit}
-          onRestore={onRestore}
-          onToggleFavorite={toggleFavorite}
-        />
+        <div key={note._id} className="mb-4 break-inside-avoid">
+          <NoteCard
+            data={note}
+            variant={variant}
+            onDelete={onDelete}
+            onOpen={onOpen}
+            onEdit={onEdit}
+            onRestore={onRestore}
+            onToggleFavorite={toggleFavorite}
+          />
+        </div>
       ))}
     </div>
   );
+
 }

@@ -43,11 +43,11 @@ export default function NoteCard({
         }
       }}
       aria-label={!isTrash ? `Open note: ${data.title}` : undefined}
-      className={`flex card min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground transition-colors focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 sm:p-5 ${isTrash ? "" : "cursor-pointer hover:border-primary/50"
+      className={`flex card min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground transition-all duration-200 hover:bg-[#292929] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 sm:p-5 ${isTrash ? "" : "cursor-pointer hover:border-primary/50"
         }`}
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
-        <h2 className="min-w-0 flex-1 wrap-break-words text-base font-semibold sm:text-lg">
+        <h2 className="min-w-0 flex-1 break-words [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">
           {data.title}
         </h2>
 
@@ -63,13 +63,12 @@ export default function NoteCard({
                 ? "Remove from favourites"
                 : "Add to favourites"
             }
-            className="group shrink-0 rounded-full p-1.5 transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+            className="group shrink-0 rounded-full p-1 transition-all duration-200  active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"          >
             <Star
               size={20}
               className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${data.isFavorite
-                  ? "fill-amber-400 text-amber-400"
-                  : "text-muted-foreground group-hover:text-amber-400"
+                ? "fill-amber-400 text-amber-400"
+                : "text-muted-foreground group-hover:text-amber-400"
                 }`}
             />
           </button>
