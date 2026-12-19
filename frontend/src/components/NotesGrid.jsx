@@ -1,6 +1,6 @@
 import NoteCard from "./NoteCard";
 import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext";
+import { NotesContext } from "../context/NotesContext.js";
 
 export default function NotesGrid({
   notes,

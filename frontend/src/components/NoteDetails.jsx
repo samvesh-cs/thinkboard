@@ -1,6 +1,6 @@
 import { ArrowLeft, Pencil, Trash2, Calendar, Star } from "lucide-react";
 import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext";
+import { NotesContext } from "../context/NotesContext.js";
 export default function NoteDetails({
     note,
     onBack,

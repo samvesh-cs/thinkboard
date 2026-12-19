@@ -3,22 +3,15 @@ import { useEffect, useState } from "react";
 import { X, Save, LoaderCircle } from "lucide-react";
 import { showError } from "../utils/toast.jsx";
 import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext";
+import { NotesContext } from "../context/NotesContext.js";
 
 export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
 
     const { updateNote } = useContext(NotesContext);
-    const [title, setTitle] = useState("");
-    const [content, setContent] = useState("");
+    const [title, setTitle] = useState(note?.title || "");
+const [content, setContent] = useState(note?.content || "");
     const [loading, setLoading] = useState(false);
 
-    // fill the form whenever a note is selected
-    useEffect(() => {
-        if (isOpen && note) {
-            setTitle(note.title || "");
-            setContent(note.content || "");
-        }
-    }, [isOpen, note]);
 
     // Close the modal when Escape is pressed
     useEffect(() => {
@@ -61,10 +54,8 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
         } catch (error) {
             console.error("Note update failed:", error);
 
-            if (error.response?.status === 429) {
-                showError("Too Many Requests. Try Again After Sometime");
-            } else {
-                showError("Failed To Update Note");
+            if (error.response?.status !== 429) {
+                showError("Failed to update note");
             }
         } finally {
             setLoading(false);

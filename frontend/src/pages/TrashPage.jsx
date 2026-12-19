@@ -1,5 +1,5 @@
 import { useEffect, useContext } from "react";
-import { NotesContext } from "../context/NotesContext.jsx";
+import { NotesContext } from "../context/NotesContext.js";
 import { Trash2 } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
@@ -15,7 +15,7 @@ export default function TrashPage({ onPermanentDelete, onEmptyTrash }) {
 
     useEffect(() => {
         fetchTrashNotes();
-    }, []);
+    }, [fetchTrashNotes]);
 
     if (trashLoading) {
         return <DotsLoader message="Loading trash..." />;

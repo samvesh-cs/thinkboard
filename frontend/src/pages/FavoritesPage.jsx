@@ -1,6 +1,6 @@
 
 import { useContext, useEffect } from "react";
-import { NotesContext } from "../context/NotesContext";
+import { NotesContext } from "../context/NotesContext.js";
 import NotesGrid from "../components/NotesGrid";
 import { Star } from "lucide-react";
 import EmptyState from "../components/EmptyState";
@@ -11,7 +11,7 @@ export default function FavoritesPage({ onDelete, onOpen, onEdit }) {
 
     useEffect(() => {
         fetchFavoriteNotes();
-    }, []);
+    }, [fetchFavoriteNotes]);
 
     if (favoritesLoading) {
         return <DotsLoader message="Loading favorites..." />

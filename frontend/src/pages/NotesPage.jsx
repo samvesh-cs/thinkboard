@@ -1,5 +1,5 @@
 import { useEffect, useContext } from "react";
-import { NotesContext } from "../context/NotesContext.jsx";
+import { NotesContext } from "../context/NotesContext.js";
 import { StickyNote } from "lucide-react";
 import NotesGrid from "../components/NotesGrid.jsx";
 import EmptyState from "../components/EmptyState.jsx";
@@ -11,7 +11,7 @@ export default function NotesPage({ onDelete, onOpen, onEdit, onNewNote }) {
 
     useEffect(() => {
         fetchNotes();
-    }, []);
+    }, [fetchNotes]);
 
     if (loading) {
         return <DotsLoader message="Loading Notes..." />

@@ -1,5 +1,6 @@
-import { createContext, useState } from "react";
-import { showSuccess, showError, showInfo } from "../utils/toast.jsx";
+import { useCallback, useState } from "react";
+import { NotesContext } from "./NotesContext.js";
+import { showSuccess, showError } from "../utils/toast.jsx";
 import {
   getNotes,
   getFavoriteNotes,
@@ -13,7 +14,6 @@ import {
   emptyTrashRequest,
 } from "../services/notesService.js";
 
-export const NotesContext = createContext(null);
 
 export function NotesProvider({ children }) {
   const [notes, setNotes] = useState([]);
@@ -25,12 +25,10 @@ export function NotesProvider({ children }) {
   const [trashNotes, setTrashNotes] = useState([]);
   const [trashLoading, setTrashLoading] = useState(true);
 
-  async function fetchNotes() {
+  const fetchNotes = useCallback(async () => {
     try {
       setLoading(true);
-
       const response = await getNotes();
-
       setNotes(response);
     } catch (error) {
       console.error("Notes Fetch Error", error);
@@ -41,12 +39,11 @@ export function NotesProvider({ children }) {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  async function fetchFavoriteNotes() {
+  const fetchFavoriteNotes = useCallback(async () => {
     try {
       setFavoritesLoading(true);
-
       const response = await getFavoriteNotes();
       setFavoriteNotes(response);
     } catch (error) {
@@ -58,12 +55,11 @@ export function NotesProvider({ children }) {
     } finally {
       setFavoritesLoading(false);
     }
-  }
+  }, []);
 
-  async function fetchTrashNotes() {
+  const fetchTrashNotes = useCallback(async () => {
     try {
       setTrashLoading(true);
-
       const response = await getTrashNotes();
       setTrashNotes(response);
     } catch (error) {
@@ -75,19 +71,19 @@ export function NotesProvider({ children }) {
     } finally {
       setTrashLoading(false);
     }
-  }
+  }, []);
 
   async function createNote(noteData) {
-    console.log("New note:", noteData);
     try {
       const response = await createNoteRequest(noteData);
 
       setNotes((prevNotes) => [response, ...prevNotes]);
 
       showSuccess("Note created successfully");
+      return response
     } catch (error) {
       console.log("Error creating note:", error);
-      showError("Failed to create note");
+      throw error
     }
   }
 
@@ -109,19 +105,29 @@ export function NotesProvider({ children }) {
       return deletedNote;
     } catch (error) {
       console.error("Error deleting note:", error);
-      showError("Failed to delete note");
+
+      if (error.response?.status !== 429) {
+        showError("Failed to delete note");
+      }
+
       throw error;
     }
   }
 
   async function updateNote(id, noteData) {
     try {
-      console.log(noteData);
-
       const updatedNote = await updateNoteRequest(id, noteData);
 
       setNotes((prevNotes) =>
-        prevNotes.map((note) => (note._id === id ? updatedNote : note)),
+        prevNotes.map((note) =>
+          note._id === id ? updatedNote : note
+        )
+      );
+
+      setFavoriteNotes((prevNotes) =>
+        prevNotes.map((note) =>
+          note._id === id ? updatedNote : note
+        )
       );
 
       showSuccess("Note updated successfully");
@@ -180,12 +186,25 @@ export function NotesProvider({ children }) {
 
       setNotes((prevNotes) => [restoredNote, ...prevNotes]);
 
+      setFavoriteNotes((prevNotes) => {
+        if (restoredNote.isFavorite) {
+          return [
+            restoredNote,
+            ...prevNotes.filter((note) => note._id !== id),
+          ];
+        }
+
+        return prevNotes.filter((note) => note._id !== id);
+      });
+
       showSuccess("Note restored successfully");
 
       return restoredNote;
     } catch (error) {
       console.error("Restore Error:", error);
-      showError("Failed to restore note");
+      if (error.response?.status !== 429) {
+        showError("Failed to restore note");
+      }
       throw error;
     }
   }
@@ -199,7 +218,9 @@ export function NotesProvider({ children }) {
       showSuccess(`${response.deletedCount} notes removed forever`);
     } catch (error) {
       console.error("Empty Trash Error:", error);
-      showError("Failed to empty the trash");
+      if (error.response?.status !== 429) {
+        showError("Failed to empty the trash");
+      }
       throw error;
     }
   }
@@ -215,7 +236,9 @@ export function NotesProvider({ children }) {
       showSuccess("Note permanently deleted");
     } catch (error) {
       console.error("Permanent Delete Error:", error);
-      showError("Failed to permanently delete note");
+      if (error.response?.status !== 429) {
+        showError("Failed to permanently delete note");
+      }
       throw error;
     }
   }

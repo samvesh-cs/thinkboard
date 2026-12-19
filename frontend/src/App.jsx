@@ -1,8 +1,8 @@
 
-import { useState, useEffect, useContext } from "react";
+import { useState, useContext } from "react";
 import { Toaster } from "react-hot-toast";
 import { useLocation } from "react-router";
-import { NotesContext } from "./context/NotesContext.jsx";
+import { NotesContext } from "./context/NotesContext.js";
 import AppRoutes from "./routes/AppRoutes.jsx";
 import Sidebar from "./components/Sidebar";
 import TopBar from "./components/TopBar";
@@ -12,23 +12,36 @@ import NoteDetails from "./components/NoteDetails.jsx";
 import EditNote from "./components/EditNote.jsx";
 
 export default function App() {
-  const [activeModal, setActiveModal] = useState(null);
+  const location = useLocation();
+  const [modalState, setModalState] = useState(null);
   const [selectedNote, setSelectedNote] = useState(null);
+  const [editOrigin, setEditOrigin] = useState(null);
+
+  const activeModal = modalState?.pathname === location.pathname
+    ? modalState.type
+    : null;
+
+
   const {
     deleteNote,
     permanentlyDeleteNote,
     emptyTrash,
   } = useContext(NotesContext);
 
-  const location = useLocation();
+  function openModal(type) {
+    setModalState({
+      type,
+      pathname: location.pathname,
+    });
+  }
 
   function closeModel() {
-    setActiveModal(null);
+    setModalState(null);
     setSelectedNote(null);
   }
 
   function onNewNote() {
-    setActiveModal("create");
+    openModal("create");
   }
 
   async function handleConfirmDelete() {
@@ -45,10 +58,6 @@ export default function App() {
     closeModel();
   }
 
-  useEffect(() => {
-    closeModel();
-  }, [location.pathname]);
-
   return (
     <div className="flex h-dvh overflow-hidden">
       <Sidebar />
@@ -59,12 +68,15 @@ export default function App() {
         {activeModal === "details" ? (
           <NoteDetails
             note={selectedNote}
-            onBack={() => setActiveModal(null)}
-            onEdit={() => setActiveModal("edit")}
+            onBack={closeModel}
+            onEdit={() => {
+              setEditOrigin("details");
+              openModal("edit");
+            }}
             onFavoriteUpdate={setSelectedNote}
             onDelete={(note) => {
               setSelectedNote(note);
-              setActiveModal("delete");
+              openModal("delete");
             }}
           />
         ) : (
@@ -72,23 +84,24 @@ export default function App() {
             onNewNote={onNewNote}
             onOpen={(note) => {
               setSelectedNote(note);
-              setActiveModal("details");
+              openModal("details");
             }}
             onEdit={(note) => {
               setSelectedNote(note);
-              setActiveModal("edit");
+              setEditOrigin("grid");
+              openModal("edit");
             }}
             onDelete={(note) => {
               setSelectedNote(note);
-              setActiveModal("delete");
+              openModal("delete");
             }}
             onPermanentDelete={(note) => {
               setSelectedNote(note);
-              setActiveModal("permanent-delete");
+              openModal("permanent-delete");
             }}
             onEmptyTrash={() => {
               setSelectedNote(null);
-              setActiveModal("empty-trash");
+              openModal("empty-trash");
             }}
           />
         )}
@@ -98,13 +111,20 @@ export default function App() {
         isOpen={activeModal === "create"}
         onClose={closeModel}
       />
-
-      <EditNote
-        isOpen={activeModal === "edit"}
-        note={selectedNote}
-        setSelectedNote={setSelectedNote}
-        onClose={() => setActiveModal("details")}
-      />
+      {activeModal === "edit" && (
+        <EditNote
+          isOpen={true}
+          note={selectedNote}
+          setSelectedNote={setSelectedNote}
+          onClose={() => {
+            if (editOrigin === "details") {
+              openModal("details");
+            } else {
+              closeModel();
+            }
+          }}
+        />
+      )}
 
       <DeleteConfirmation
         isOpen={

@@ -62,7 +62,7 @@ export const permanentlyDeleteNoteRequest = async (id) => {
     await api.delete(`/notes/${id}/permanent`);
 };
 
-export const emptyTrashRequest = async (id) => {
+export const emptyTrashRequest = async () => {
     const response = await api.delete(`/notes/trash/empty`);
     return response.data;
 };
