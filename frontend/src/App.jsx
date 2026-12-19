@@ -36,7 +36,7 @@ export default function App() {
     });
   }
 
-  function closeModel() {
+  function closeModal() {
     setModalState(null);
     setSelectedNote(null);
   }
@@ -56,7 +56,7 @@ export default function App() {
       await deleteNote(selectedNote._id);
     }
 
-    closeModel();
+    closeModal();
   }
 
   return (
@@ -73,7 +73,7 @@ export default function App() {
         {activeModal === "details" ? (
           <NoteDetails
             note={selectedNote}
-            onBack={closeModel}
+            onBack={closeModal}
             onEdit={() => {
               setEditOrigin("details");
               openModal("edit");
@@ -115,7 +115,7 @@ export default function App() {
 
       <CreateNote
         isOpen={activeModal === "create"}
-        onClose={closeModel}
+        onClose={closeModal}
       />
       {activeModal === "edit" && (
         <EditNote
@@ -126,7 +126,7 @@ export default function App() {
             if (editOrigin === "details") {
               openModal("details");
             } else {
-              closeModel();
+              closeModal();
             }
           }}
         />
@@ -138,7 +138,7 @@ export default function App() {
           activeModal === "permanent-delete" ||
           activeModal === "empty-trash"
         }
-        onCancel={closeModel}
+        onCancel={closeModal}
         onConfirm={handleConfirmDelete}
         title={
           activeModal === "empty-trash"

@@ -6,8 +6,7 @@ import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
 
 export default function NotesPage({ searchQuery, onDelete, onOpen, onEdit, onNewNote }) {
-    const { fetchNotes } = useContext(NotesContext);
-    const { notes, loading } = useContext(NotesContext);
+    const { notes, loading,fetchNotes } = useContext(NotesContext);
 
     const query = searchQuery.trim().toLowerCase();
     const filteredNotes = notes.filter((note) => {

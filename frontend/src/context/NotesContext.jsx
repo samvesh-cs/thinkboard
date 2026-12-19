@@ -68,16 +68,14 @@ export function NotesProvider({ children }) {
   }, []);
 
   async function createNote(noteData) {
-    try {
-      const response = await createNoteRequest(noteData);
 
-      setNotes((prevNotes) => [response, ...prevNotes]);
+    const response = await createNoteRequest(noteData);
 
-      showSuccess("Note created successfully");
-      return response
-    } catch (error) {
-      throw error
-    }
+    setNotes((prevNotes) => [response, ...prevNotes]);
+
+    showSuccess("Note created successfully");
+    return response
+
   }
 
   async function deleteNote(id) {
@@ -106,27 +104,25 @@ export function NotesProvider({ children }) {
   }
 
   async function updateNote(id, noteData) {
-    try {
-      const updatedNote = await updateNoteRequest(id, noteData);
 
-      setNotes((prevNotes) =>
-        prevNotes.map((note) =>
-          note._id === id ? updatedNote : note
-        )
-      );
+    const updatedNote = await updateNoteRequest(id, noteData);
 
-      setFavoriteNotes((prevNotes) =>
-        prevNotes.map((note) =>
-          note._id === id ? updatedNote : note
-        )
-      );
+    setNotes((prevNotes) =>
+      prevNotes.map((note) =>
+        note._id === id ? updatedNote : note
+      )
+    );
 
-      showSuccess("Note updated successfully");
+    setFavoriteNotes((prevNotes) =>
+      prevNotes.map((note) =>
+        note._id === id ? updatedNote : note
+      )
+    );
 
-      return updatedNote;
-    } catch (error) {
-      throw error;
-    }
+    showSuccess("Note updated successfully");
+
+    return updatedNote;
+
   }
 
   async function toggleFavorite(id) {
@@ -202,7 +198,11 @@ export function NotesProvider({ children }) {
 
       setTrashNotes([]);
 
-      showSuccess(`${response.deletedCount} notes removed forever`);
+      showSuccess(
+        response.deletedCount === 1
+          ? "1 note permanently deleted"
+          : `${response.deletedCount} notes permanently deleted`
+      );
     } catch (error) {
       if (error.response?.status !== 429) {
         showError("Failed to empty the trash");

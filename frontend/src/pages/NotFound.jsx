@@ -1,6 +1,5 @@
-
 import { Link } from "react-router";
-import { ArrowLeft, FileQuestion } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
     return (

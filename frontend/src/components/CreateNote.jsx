@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { X, Save, LoaderCircle } from "lucide-react";
 import { showError } from "../utils/toast.jsx";
 import { useContext } from "react";
@@ -12,9 +12,18 @@ export default function CreateNote({ isOpen, onClose, }) {
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);
 
+
+    const handleClose = useCallback(() => {
+        if (loading) return;
+
+        setTitle("");
+        setContent("");
+        onClose();
+    }, [loading, onClose]);
+
     useEffect(() => {
         function handleKeyDown(event) {
-            if (event.key === "Escape" && !loading) {
+            if (event.key === "Escape") {
                 handleClose();
             }
         }
@@ -26,7 +35,7 @@ export default function CreateNote({ isOpen, onClose, }) {
         return () => {
             window.removeEventListener("keydown", handleKeyDown);
         };
-    }, [isOpen, loading]);
+    }, [isOpen, handleClose]);
 
     if (!isOpen) return null;
 
@@ -56,14 +65,6 @@ export default function CreateNote({ isOpen, onClose, }) {
         } finally {
             setLoading(false);
         }
-    }
-
-    function handleClose() {
-        if (loading) return;
-
-        setTitle("");
-        setContent("");
-        onClose();
     }
 
     return (
@@ -144,6 +145,7 @@ export default function CreateNote({ isOpen, onClose, }) {
                                     onChange={(event) => setContent(event.target.value)}
                                     placeholder="Start writing your thoughts..."
                                     required
+                                    maxLength={10000}
                                     className="min-h-48 w-full resize-y rounded-lg  bg-background px-3 py-3 text-sm leading-relaxed outline-none transition-colors placeholder:text-muted-foreground sm:min-h-64"
                                 />
                             </div>

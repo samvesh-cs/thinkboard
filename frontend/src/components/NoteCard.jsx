@@ -1,6 +1,6 @@
 import { Star, Calendar, Pencil, Trash, RotateCcw } from "lucide-react";
 import { formatDate } from "../utils/formatDate.js";
-
+import { useState } from "react";
 
 export default function NoteCard({
   data,
@@ -12,6 +12,21 @@ export default function NoteCard({
   variant = "default",
 }) {
   const isTrash = variant === "trash";
+  const [isToggling, setIsToggling] = useState(false);
+
+  async function handleToggleFavorite() {
+    if (isToggling) return;
+
+    setIsToggling(true);
+
+    try {
+      await onToggleFavorite(data._id);
+    } catch {
+      // NotesContext already handles the error toast
+    } finally {
+      setIsToggling(false);
+    }
+  }
 
   return (
     <div
@@ -41,16 +56,20 @@ export default function NoteCard({
             type="button"
             onClick={(event) => {
               event.stopPropagation();
-              onToggleFavorite(data._id);
+              handleToggleFavorite();
             }}
-            aria-label={data.isFavorite ? "Remove from favourites" : "Add to favourites"}
-            className="group shrink-0 rounded-full p-1.5 transition-all duration-200 active:scale-95"
+            aria-label={
+              data.isFavorite
+                ? "Remove from favourites"
+                : "Add to favourites"
+            }
+            className="group shrink-0 rounded-full p-1.5 transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Star
               size={20}
-              className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 focus-visible:ring-2 outline-none focus-visible:ring-amber-400 ${data.isFavorite
-                ? "fill-amber-400 text-amber-400"
-                : "text-muted-foreground group-hover:text-amber-400"
+              className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${data.isFavorite
+                  ? "fill-amber-400 text-amber-400"
+                  : "text-muted-foreground group-hover:text-amber-400"
                 }`}
             />
           </button>

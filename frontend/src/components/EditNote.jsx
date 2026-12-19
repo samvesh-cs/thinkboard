@@ -9,7 +9,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
 
     const { updateNote } = useContext(NotesContext);
     const [title, setTitle] = useState(note?.title || "");
-const [content, setContent] = useState(note?.content || "");
+    const [content, setContent] = useState(note?.content || "");
     const [loading, setLoading] = useState(false);
 
 
@@ -137,6 +137,7 @@ const [content, setContent] = useState(note?.content || "");
                                 onChange={(event) => setContent(event.target.value)}
                                 placeholder="Start writing your thoughts..."
                                 required
+                                maxLength={10000}
                                 className="min-h-48 w-full resize-y rounded-lg bg-background px-3 py-3 text-sm leading-relaxed outline-none placeholder:text-muted-foreground sm:min-h-64"
                             />
                         </div>

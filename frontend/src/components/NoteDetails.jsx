@@ -68,7 +68,7 @@ export default function NoteDetails({
                                 try {
                                     const updatedNote = await toggleFavorite(note._id);
                                     onFavoriteUpdate(updatedNote);
-                                } catch (error) {
+                                } catch {
                                     // error already handled by NotesContext
                                 }
                             }}
