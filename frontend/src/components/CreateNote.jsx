@@ -5,7 +5,7 @@ import { useNotes } from "../hooks/useNotes.js";
 
 export default function CreateNote({ isOpen, onClose, }) {
 
-    const { createNote } = useNotes;
+    const { createNote } = useNotes();
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);

@@ -5,7 +5,7 @@ import { useNotes } from "../hooks/useNotes.js";
 
 export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
 
-    const { updateNote } = useNotes;
+    const { updateNote } = useNotes();
     const [title, setTitle] = useState(note?.title || "");
     const [content, setContent] = useState(note?.content || "");
     const [loading, setLoading] = useState(false);

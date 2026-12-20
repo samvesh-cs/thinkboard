@@ -10,15 +10,15 @@ export default function TopBar({
   const location = useLocation();
 
   const pageContent = {
-    "/": {
+    "/app": {
       title: "All Notes",
       subtitle: "Your ideas, thoughts and plans all in one place.",
     },
-    "/favorites": {
+    "/app/favorites": {
       title: "Favourites",
       subtitle: "All the notes you've marked as favourites.",
     },
-    "/trash": {
+    "/app/trash": {
       title: "Trash",
       subtitle: "Manage your deleted notes.",
     },

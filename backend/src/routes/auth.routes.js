@@ -4,10 +4,8 @@ import authenticateUser from "../middleware/auth.middleware.js"
 
 const router = Router();
 
+router.get("/me",authenticateUser, getCurrentUser);
 router.post("/google", googleLogin);
-
-router.post("/me",authenticateUser, googleLogin);
-
 router.post("/logout", logout);
 
 export default router;

@@ -1,34 +1,39 @@
 import { Routes, Route } from "react-router";
-
 import LandingPage from "./pages/LandingPage.jsx";
+import LoginPage from "./pages/LoginPage.jsx";
 import NotesLayout from "./layouts/NotesLayout.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import GuestRoute from "./components/GuestRoute.jsx";
 import { NotesProvider } from "./context/NotesContext.jsx";
+import { useAuth } from "./hooks/useAuth.js";
 
 export default function App() {
+  const { user, isAuthenticated, isAuthLoading } = useAuth();
+
+  console.log({
+    user,
+    isAuthenticated,
+    isAuthLoading,
+  });
   return (
     <Routes>
       <Route path="/" element={<LandingPage />} />
 
-      <Route
-        path="/login"
-        element={
-          <div className="min-h-screen bg-[#171717] text-white grid place-items-center">
-            <h1 className="text-2xl font-semibold">
-              Google login coming soon
-            </h1>
-          </div>
-        }
-      />
+      <Route element={<GuestRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
 
-      <Route
-        path="/app/*"
-        element={
-          <NotesProvider>
-            <NotesLayout />
-          </NotesProvider>
-        }
-      />
+      <Route element={<ProtectedRoute />}>
+        <Route
+          path="/app/*"
+          element={
+            <NotesProvider>
+              <NotesLayout />
+            </NotesProvider>
+          }
+        />
+      </Route>
 
       <Route path="*" element={<NotFound />} />
     </Routes>

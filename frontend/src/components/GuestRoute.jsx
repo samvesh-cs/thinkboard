@@ -1,0 +1,24 @@
+import { Navigate, Outlet } from "react-router";
+import { useAuth } from "../hooks/useAuth.js";
+import DotsLoader from "./DotsLoader.jsx";
+
+export default function GuestRoute() {
+    const { isAuthenticated, isAuthLoading } = useAuth();
+
+    if (isAuthLoading) {
+        return (
+            <div className="min-h-screen bg-[#171717] flex items-center justify-center">
+                <div className="flex flex-col items-center gap-4">
+                    <DotsLoader message="Loading..." />
+                </div>
+            </div>
+
+        );
+    }
+
+    if (isAuthenticated) {
+        return <Navigate to="/app" replace />;
+    }
+
+    return <Outlet />;
+}
