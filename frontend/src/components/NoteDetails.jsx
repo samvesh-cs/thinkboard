@@ -1,7 +1,6 @@
 import { ArrowLeft, Pencil, Trash2, Calendar, Star } from "lucide-react";
-import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext.js";
 import { formatDate } from "../utils/formatDate.js";
+import { useNotes } from "../hooks/useNotes.js";
 
 export default function NoteDetails({
     note,
@@ -11,7 +10,7 @@ export default function NoteDetails({
     onFavoriteUpdate
 }) {
 
-    const { toggleFavorite } = useContext(NotesContext);
+    const { toggleFavorite } = useNotes();
 
     if (!note) return null;
 

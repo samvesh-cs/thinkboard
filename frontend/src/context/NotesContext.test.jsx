@@ -1,11 +1,7 @@
-
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, act } from "@testing-library/react";
-import { useContext } from "react";
-
-import { NotesContext } from "./NotesContext.js";
 import { NotesProvider } from "./NotesContext.jsx";
-
+import { useNotes } from "../hooks/useNotes.js";
 import {
     createNoteRequest,
     updateNoteRequest,
@@ -53,7 +49,7 @@ describe("NotesContext", () => {
         createNoteRequest.mockResolvedValue(newNote);
 
         const { result } = renderHook(
-            () => useContext(NotesContext),
+            () => useNotes(),
             { wrapper }
         );
 
@@ -75,7 +71,7 @@ describe("NotesContext", () => {
         updateNoteRequest.mockResolvedValue(updatedNote);
 
         const { result } = renderHook(
-            () => useContext(NotesContext),
+            () => useNotes(),
             { wrapper }
         );
 
@@ -98,7 +94,7 @@ describe("NotesContext", () => {
         deleteNoteRequest.mockResolvedValue(note);
 
         const { result } = renderHook(
-            () => useContext(NotesContext),
+            () => useNotes(),
             { wrapper }
         );
 
@@ -122,7 +118,7 @@ describe("NotesContext", () => {
         toggleFavoriteRequest.mockResolvedValue(favoriteNote);
 
         const { result } = renderHook(
-            () => useContext(NotesContext),
+            () => useNotes(),
             { wrapper }
         );
 
@@ -145,11 +141,12 @@ describe("NotesContext", () => {
         restoreNoteRequest.mockResolvedValue(note);
 
         const { result } = renderHook(
-            () => useContext(NotesContext),
+            () => useNotes(),
             { wrapper }
         );
 
         await act(async () => {
+            await result.current.createNote(note);
             await result.current.deleteNote("1");
             await result.current.restoreNote("1");
         });

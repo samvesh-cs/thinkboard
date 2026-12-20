@@ -16,17 +16,17 @@ const navItems = [
   {
     title: "Notes",
     icon: <StickyNote size={20} />,
-    to: "/",
+    to: "/app",
   },
   {
     title: "Favourite",
     icon: <Star size={20} />,
-    to: "/favorites",
+    to: "/app/favorites",
   },
   {
     title: "Trash",
     icon: <Trash size={20} />,
-    to: "/trash",
+    to: "/app/trash",
   },
 ];
 
@@ -114,7 +114,7 @@ export default function Sidebar() {
               <NavLink
                 key={item.title}
                 to={item.to}
-                end={item.to === "/"}
+                end
                 onClick={() => setIsMobileOpen(false)}
                 title={isCollapsed ? item.title : undefined}
                 className={({ isActive }) =>

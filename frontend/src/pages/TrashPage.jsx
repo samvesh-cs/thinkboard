@@ -1,9 +1,9 @@
-import { useEffect, useContext } from "react";
-import { NotesContext } from "../context/NotesContext.js";
+import { useEffect } from "react";
 import { Trash2 } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
 import NotesGrid from "../components/NotesGrid.jsx";
+import { useNotes } from "../hooks/useNotes.js";
 
 export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash }) {
     const {
@@ -11,7 +11,7 @@ export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash
         trashLoading,
         fetchTrashNotes,
         restoreNote,
-    } = useContext(NotesContext);
+    } = useNotes()
 
     const query = searchQuery.trim().toLowerCase();
     const filteredNotes = trashNotes.filter((note) => {

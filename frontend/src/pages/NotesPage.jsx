@@ -1,12 +1,12 @@
-import { useEffect, useContext } from "react";
-import { NotesContext } from "../context/NotesContext.js";
+import { useEffect } from "react";
 import { StickyNote } from "lucide-react";
 import NotesGrid from "../components/NotesGrid.jsx";
 import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
+import { useNotes } from "../hooks/useNotes.js";
 
 export default function NotesPage({ searchQuery, onDelete, onOpen, onEdit, onNewNote }) {
-    const { notes, loading,fetchNotes } = useContext(NotesContext);
+    const { notes, loading,fetchNotes } = useNotes()
 
     const query = searchQuery.trim().toLowerCase();
     const filteredNotes = notes.filter((note) => {

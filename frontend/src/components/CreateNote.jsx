@@ -1,13 +1,11 @@
-
 import { useEffect, useState, useCallback } from "react";
 import { X, Save, LoaderCircle } from "lucide-react";
 import { showError } from "../utils/toast.jsx";
-import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext.js";
+import { useNotes } from "../hooks/useNotes.js";
 
 export default function CreateNote({ isOpen, onClose, }) {
 
-    const { createNote } = useContext(NotesContext);
+    const { createNote } = useNotes;
     const [title, setTitle] = useState("");
     const [content, setContent] = useState("");
     const [loading, setLoading] = useState(false);

@@ -1,6 +1,5 @@
+import { useNotes } from "../hooks/useNotes.js";
 import NoteCard from "./NoteCard";
-import { useContext } from "react";
-import { NotesContext } from "../context/NotesContext.js";
 
 export default function NotesGrid({
   notes,
@@ -10,7 +9,7 @@ export default function NotesGrid({
   onRestore,
   variant = "default",
 }) {
-  const { toggleFavorite } = useContext(NotesContext);
+  const { toggleFavorite } = useNotes();
 
   return (
     <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">

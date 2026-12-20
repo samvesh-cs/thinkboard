@@ -1,13 +1,12 @@
-
-import { useContext, useEffect } from "react";
-import { NotesContext } from "../context/NotesContext.js";
+import { useEffect } from "react";
 import NotesGrid from "../components/NotesGrid";
 import { Star } from "lucide-react";
 import EmptyState from "../components/EmptyState";
 import DotsLoader from "../components/DotsLoader";
+import { useNotes } from "../hooks/useNotes.js";
 
 export default function FavoritesPage({searchQuery, onDelete, onOpen, onEdit }) {
-    const { favoriteNotes, fetchFavoriteNotes, favoritesLoading } = useContext(NotesContext);
+    const { favoriteNotes, fetchFavoriteNotes, favoritesLoading } = useNotes()
 
     const query = searchQuery.trim().toLowerCase();
     const filteredNotes = favoriteNotes.filter((note) => {
