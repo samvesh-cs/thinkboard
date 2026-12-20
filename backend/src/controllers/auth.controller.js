@@ -1,16 +1,7 @@
-
 import { OAuth2Client } from "google-auth-library";
 import jwt from "jsonwebtoken";
-
 import User from "../models/user.model.js";
 import AppError from "../utils/AppError.js";
-
-const cookieOptions = {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 7 * 24 * 60 * 60 * 1000,
-}
 
 const googleClientId = process.env.GOOGLE_CLIENT_ID;
 
@@ -67,7 +58,16 @@ async function googleLogin(req, res) {
         { expiresIn: "7d" }
     );
 
-    res.cookie("thinkboard_token", token, cookieOptions);
+    res.cookie(
+        "thinkboard_token",
+        token,
+        {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+        }
+    );
 
     res.status(200).json({
         success: true,
@@ -81,4 +81,45 @@ async function googleLogin(req, res) {
     });
 }
 
-export { googleLogin };
+async function getCurrentUser(req, res) {
+    const user = await User.findById(req.userId).select(
+        "name email picture"
+    );
+
+    if (!user) {
+        throw new AppError("User not found", 401);
+    }
+
+    res.status(200).json({
+        success: true,
+        user: {
+            id: user._id,
+            name: user.name,
+            email: user.email,
+            picture: user.picture,
+        },
+    });
+}
+
+function logout(req, res) {
+    res.clearCookie(
+        "thinkboard_token",
+        {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax",
+            path: "/",
+        }
+    );
+
+    res.status(200).json({
+        success: true,
+        message: "Logged out successfully",
+    });
+}
+
+export {
+    googleLogin,
+    getCurrentUser,
+    logout
+};

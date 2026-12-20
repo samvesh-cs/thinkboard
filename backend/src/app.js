@@ -4,6 +4,7 @@ import authRoutes from  "./routes/auth.routes.js"
 import rateLimiter from "./middleware/ratelimiter.middleware.js"
 import errorHandler from "./middleware/error.middleware.js"
 import cors from "cors"
+import cookieParser from "cookie-parser";
 
 const app = express()
 
@@ -14,7 +15,7 @@ app.use(
     })
 );
 app.use(express.json())
-
+app.use(cookieParser());
 app.use(rateLimiter)
 
 app.use("/api/auth", authRoutes)

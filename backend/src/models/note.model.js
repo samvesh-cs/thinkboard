@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
 
 const noteSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true,
+        index: true,
+    },
     title: {
         type: String,
         required: true
@@ -13,12 +19,10 @@ const noteSchema = new mongoose.Schema({
         type: Boolean,
         default: false
     },
-
     isDeleted: {
         type: Boolean,
         default: false
     },
-
     deletedAt: {
         type: Date,
         default: null

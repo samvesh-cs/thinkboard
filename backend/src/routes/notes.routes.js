@@ -1,4 +1,6 @@
 import { Router } from "express"
+import authenticateUser from "../middleware/auth.middleware.js"
+import asyncHandler from "../utils/asyncHandler.js"
 import {
     createNote,
     deleteNote,
@@ -12,9 +14,10 @@ import {
     updateNote,
     emptyTrash
 } from "../controllers/notes.controller.js"
-import asyncHandler from "../utils/asyncHandler.js"
 
 const router = Router()
+
+router.use(authenticateUser)
 
 router.get("/", asyncHandler(getAllNotes))
 router.get("/favourites", asyncHandler(getFavouriteNotes))
