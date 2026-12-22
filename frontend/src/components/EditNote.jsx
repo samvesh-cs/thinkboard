@@ -120,9 +120,11 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                             <input
                                 id="edit-note-title-input"
                                 type="text"
+                                name="note-title"
+                                autoComplete="off"
+                                placeholder="Give your note a title..."
                                 value={title}
                                 onChange={(event) => setTitle(event.target.value)}
-                                placeholder="Title..."
                                 maxLength={100}
                                 required
                                 autoFocus
@@ -132,6 +134,8 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                             <textarea
                                 id="edit-note-content"
                                 value={content}
+                                name="note-content"
+                                autoComplete="off"
                                 onChange={(event) => setContent(event.target.value)}
                                 placeholder="Start writing your thoughts..."
                                 required

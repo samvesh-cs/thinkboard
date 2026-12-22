@@ -7,7 +7,7 @@ export default function GuestRoute() {
 
     if (isAuthLoading) {
         return (
-            <div className="min-h-screen bg-[#171717] flex items-center justify-center">
+            <div className="min-h-screen bg-background flex items-center justify-center">
                 <div className="flex flex-col items-center gap-4">
                     <DotsLoader message="Loading..." />
                 </div>

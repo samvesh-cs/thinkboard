@@ -1,4 +1,4 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import {
   StickyNote,
   Star,
@@ -8,9 +8,12 @@ import {
   X,
   PanelLeftClose,
   PanelLeftOpen,
+  ChevronUp,
+  LogOut,
 } from "lucide-react";
-
+import { showError } from "../utils/toast.jsx";
 import { useState } from "react";
+import { useAuth } from "../hooks/useAuth.js";
 
 const navItems = [
   {
@@ -33,6 +36,22 @@ const navItems = [
 export default function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const [isAccountOpen, setIsAccountOpen] = useState(false);
+
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logout();
+      setIsAccountOpen(false);
+      setIsMobileOpen(false);
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+      showError("Unable to sign out. Please check your connection and try again.");
+    }
+  };
 
   return (
     <>
@@ -71,22 +90,23 @@ export default function Sidebar() {
           <span
             className={`${isCollapsed ? "lg:hidden" : ""} whitespace-nowrap text-xl font-bold flex min-w-0 items-center gap-2`}
           >
-            <span className="shrink-0 text-3xl font-bold text-primary">
-              <img
-                className="h-10 w-10 object-contain transition-transform duration-200 hover:scale-105"
-                src="/logo.webp"
-                alt="Thinkboard"
-              />
-            </span>
+            <img
+              className="h-10 w-10 shrink-0 object-contain transition-transform duration-200 hover:scale-105"
+              src="/logo.webp"
+              alt="Thinkboard"
+            />
             Thinkboard
           </span>
 
           {/* Desktop Collapse Button */}
           <button
             type="button"
-            onClick={() => setIsCollapsed(!isCollapsed)}
+            onClick={() => {
+              setIsCollapsed(!isCollapsed);
+              setIsAccountOpen(false);
+            }}
             aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className="hidden text-muted-foreground  hover:text-foreground lg:block"
+            className="hidden text-muted-foreground hover:text-foreground lg:block"
           >
             {isCollapsed ? (
               <PanelLeftOpen size={20} />
@@ -107,8 +127,7 @@ export default function Sidebar() {
         </div>
 
         {/* Navigation */}
-        <nav className="flex flex-1 flex-col justify-between gap-2">
-
+        <nav className="flex flex-1 flex-col gap-2">
           <div className="flex flex-col gap-2">
             {navItems.map((item) => (
               <NavLink
@@ -120,10 +139,7 @@ export default function Sidebar() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-md px-3 py-1 text-base font-medium tracking-tight transition-colors
                   ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
-                  ${isActive
-                    ? "bg-primary/20 "
-                    : "hover:bg-primary/5"
-                  }`
+                  ${isActive ? "bg-primary/20" : "hover:bg-primary/5"}`
                 }
               >
                 {item.icon}
@@ -136,23 +152,72 @@ export default function Sidebar() {
               </NavLink>
             ))}
           </div>
+        </nav>
 
-          {/* Account */}
+        {/* Account Section */}
+        <div className="relative mt-auto border-t border-border pt-1">
+
+          {/* Account Dropdown */}
+          {isAccountOpen && (
+            <div
+              className={`absolute bottom-full mb-2 w-56 rounded-lg border border-border bg-card p-2 shadow-xl 
+                ${isCollapsed ? "left-full ml-2 lg:left-full" : "left-0"}`}
+            >
+              <div className="flex items-center gap-3 border-b border-border px-2 py-3">
+
+                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/15 text-primary">
+                  <User size={19} />
+                </div>
+
+
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium text-foreground">
+                    {user?.name || "User"}
+                  </p>
+                  <p className="truncate text-xs text-muted-foreground">
+                    {user?.email || ""}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="mt-1 flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm text-red-400 transition-colors hover:bg-red-500/10"
+              >
+                <LogOut size={17} />
+                Sign out
+              </button>
+            </div>
+          )}
+
+          {/* Account Button */}
           <button
             type="button"
-            title={isCollapsed ? "Account" : undefined}
-            onClick={() => setIsMobileOpen(false)}
-            className={`flex items-center gap-3 rounded-md px-3 py-2 text-base font-medium transition-colors hover:bg-primary/5
-              ${isCollapsed ? "lg:justify-center lg:px-2" : ""}`}
+            title={isCollapsed ? user?.name || "Account" : undefined}
+            aria-expanded={isAccountOpen}
+            onClick={() => setIsAccountOpen(!isAccountOpen)}
+            className={`flex w-full items-center rounded-md py-2 text-sm font-medium transition-colors
+              ${isCollapsed ? "lg:justify-center lg:px-0" : "gap-3 px-3"}`}
           >
-            <User size={20} />
 
-            <span className={`${isCollapsed ? "lg:hidden" : ""}`}>
-              Account
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/15 text-primary">
+              <User size={19} />
+            </div>
+
+
+            <span
+              className={`${isCollapsed ? "lg:hidden" : ""} min-w-0 flex-1 truncate text-left`}
+            >
+              {user?.name || "Account"}
             </span>
-          </button>
 
-        </nav>
+            <ChevronUp
+              size={16}
+              className={`${isCollapsed ? "lg:hidden" : ""} shrink-0`}
+            />
+          </button>
+        </div>
       </aside>
     </>
   );

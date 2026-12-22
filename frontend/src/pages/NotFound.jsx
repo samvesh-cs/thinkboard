@@ -3,10 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
     return (
-        <div className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-
-           
-
+        <div className="min-h-screen bg-background flex  flex-col items-center justify-center px-4 text-center">
             <h1 className="text-5xl font-bold text-foreground">
                 404
             </h1>

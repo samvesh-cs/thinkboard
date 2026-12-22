@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Toaster } from "react-hot-toast";
 import { useLocation } from "react-router";
 import AppRoutes from "../routes/AppRoutes.jsx";
 import Sidebar from "../components/Sidebar";
@@ -162,7 +161,6 @@ export default function NotesLayout() {
         }
       />
 
-      <Toaster />
     </div>
   );
 }

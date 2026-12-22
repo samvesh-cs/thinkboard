@@ -122,9 +122,11 @@ export default function CreateNote({ isOpen, onClose, }) {
                                 <input
                                     id="note-title"
                                     type="text"
+                                    name="note-title"
+                                    autoComplete="off"
                                     value={title}
                                     onChange={(event) => setTitle(event.target.value)}
-                                    placeholder="Title..."
+                                    placeholder="Give your note a title..."
                                     maxLength={100}
                                     required
                                     autoFocus
@@ -140,6 +142,8 @@ export default function CreateNote({ isOpen, onClose, }) {
                                 <textarea
                                     id="note-content"
                                     value={content}
+                                    name="note-content"
+                                    autoComplete="off"
                                     onChange={(event) => setContent(event.target.value)}
                                     placeholder="Start writing your thoughts..."
                                     required
