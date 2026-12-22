@@ -33,6 +33,11 @@ async function registerUser(req, res) {
     }
 
     const normalizedEmail = email.trim().toLowerCase();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailRegex.test(normalizedEmail)) {
+        throw new AppError("Please enter a valid email address", 400);
+    }
 
     const existingUser = await User.findOne({
         email: normalizedEmail,
@@ -59,7 +64,6 @@ async function registerUser(req, res) {
             id: user._id,
             name: user.name,
             email: user.email,
-            picture: user.picture,
         },
     });
 }
@@ -97,14 +101,13 @@ async function loginUser(req, res) {
             id: user._id,
             name: user.name,
             email: user.email,
-            picture: user.picture,
         },
     });
 }
 
 async function getCurrentUser(req, res) {
     const user = await User.findById(req.userId).select(
-        "name email picture"
+        "name email"
     );
 
     if (!user) {
@@ -117,7 +120,6 @@ async function getCurrentUser(req, res) {
             id: user._id,
             name: user.name,
             email: user.email,
-            picture: user.picture,
         },
     });
 }

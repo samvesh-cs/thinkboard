@@ -8,18 +8,21 @@ function authenticateUser(req, res, next) {
         throw new AppError("Authentication required", 401);
     }
 
+    let decoded;
+
     try {
-        const decoded = jwt.verify(
-            token,
-            process.env.JWT_SECRET
-        );
-
-        req.userId = decoded.userId;
-
-        next();
+        decoded = jwt.verify(token, process.env.JWT_SECRET);
     } catch {
         throw new AppError("Invalid or expired session", 401);
     }
+
+    if (!decoded.userId) {
+        throw new AppError("Invalid session", 401);
+    }
+
+    req.userId = decoded.userId;
+
+    next();
 }
 
 export default authenticateUser;

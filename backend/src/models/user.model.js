@@ -18,11 +18,6 @@ const userSchema = new mongoose.Schema({
         required: true,
         select: false,
     },
-
-    picture: {
-        type: String,
-        default: "",
-    },
 }, { timestamps: true })
 
 const User = mongoose.model("User", userSchema)
