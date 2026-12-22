@@ -1,12 +1,11 @@
-import mongoose, { Mongoose } from "mongoose";
+import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-    googleId: {
+    name: {
         type: String,
         required: true,
-        unique: true,
+        trim: true,
     },
-
     email: {
         type: String,
         required: true,
@@ -14,11 +13,10 @@ const userSchema = new mongoose.Schema({
         lowercase: true,
         trim: true,
     },
-
-    name: {
+    password: {
         type: String,
         required: true,
-        trim: true,
+        select: false,
     },
 
     picture: {
@@ -27,6 +25,6 @@ const userSchema = new mongoose.Schema({
     },
 }, { timestamps: true })
 
-const User = mongoose.model("User",userSchema)
+const User = mongoose.model("User", userSchema)
 
 export default User
