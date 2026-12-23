@@ -49,7 +49,7 @@ export default function LoginPage() {
                     </Link>
                 </div>
 
-                <div className="rounded-xl border border-border bg-card p-6 sm:p-8 shadow-sm">
+                <div className="border border-border bg-card p-6 sm:p-8 shadow-sm">
 
                     <div className="space-y-1.5">
                         <h1 className="text-xl font-semibold tracking-tight">
@@ -79,7 +79,7 @@ export default function LoginPage() {
                                 placeholder="m@example.com"
                                 autoComplete="email"
                                 required
-                                className="flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+                                className="flex h-10 w-full border border-border bg-background px-3 py-2 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
                             />
                         </div>
 
@@ -104,7 +104,7 @@ export default function LoginPage() {
                                     placeholder="Enter your password"
                                     autoComplete="current-password"
                                     required
-                                    className="flex h-10 w-full rounded-md border border-border bg-background px-3 py-2 pr-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+                                    className="flex h-10 w-full border border-border bg-background px-3 py-2 pr-10 text-sm outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
                                 />
 
                                 <button
@@ -125,7 +125,7 @@ export default function LoginPage() {
                         <button
                             type="submit"
                             disabled={isLoading}
-                            className="inline-flex h-10 w-full items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex h-10 w-full items-center justify-center bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             {isLoading ? "Logging in..." : "Login"}
                         </button>

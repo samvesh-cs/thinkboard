@@ -43,11 +43,11 @@ export default function NoteCard({
         }
       }}
       aria-label={!isTrash ? `Open note: ${data.title}` : undefined}
-      className={`flex card min-w-0 flex-col justify-between gap-4 overflow-hidden rounded-xl border border-border bg-card p-4 text-foreground transition-all duration-200 hover:bg-[#292929] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 sm:p-5 ${isTrash ? "" : "cursor-pointer hover:border-primary/50"
-        }`}
+      className={`flex card min-w-0 flex-col justify-between gap-4 overflow-hidden border border-border bg-card p-4 text-foreground transition-all duration-200 hover:bg-[#292929] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 sm:p-5 
+        ${isTrash ? "" : "cursor-pointer hover:border-primary/50"}`}
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
-        <h2 className="min-w-0 flex-1 break-words [overflow-wrap:anywhere] text-base font-semibold sm:text-lg">
+        <h2 className="min-w-0 flex-1 wrapbreak-words  text-base font-semibold sm:text-lg">
           {data.title}
         </h2>
 
@@ -63,7 +63,7 @@ export default function NoteCard({
                 ? "Remove from favourites"
                 : "Add to favourites"
             }
-            className="group shrink-0 rounded-full p-1 transition-all duration-200  active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"          >
+            className="group shrink-0  p-1 transition-all duration-200  active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"          >
             <Star
               size={20}
               className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${data.isFavorite
@@ -98,7 +98,7 @@ export default function NoteCard({
                 type="button"
                 onClick={() => onRestore(data._id)}
                 aria-label="Restore note"
-                className="shrink-0 group rounded-md p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
+                className="shrink-0 group  p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
               >
                 <RotateCcw size={20} className="transition-transform duration-300 group-hover:-rotate-45" />
               </button>
@@ -107,7 +107,7 @@ export default function NoteCard({
                 type="button"
                 onClick={() => onDelete(data)}
                 aria-label="Delete permanently"
-                className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
+                className="shrink-0  p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
               >
                 <Trash size={20} />
               </button>
@@ -121,7 +121,7 @@ export default function NoteCard({
                   onEdit(data);
                 }}
                 aria-label="Edit note"
-                className="shrink-0 group rounded-md p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
+                className="shrink-0 group  p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
               >
                 <Pencil size={20} className="transition-transform duration-200 group-hover:scale-110" />
               </button>
@@ -133,7 +133,7 @@ export default function NoteCard({
                   onDelete(data);
                 }}
                 aria-label="Delete note"
-                className="shrink-0 rounded-md p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
+                className="shrink-0 p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
               >
                 <Trash size={20} />
               </button>

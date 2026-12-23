@@ -61,7 +61,7 @@ export default function NotesLayout() {
     <div className="flex h-dvh overflow-hidden">
       <Sidebar />
 
-      <main className="flex-1 overflow-y-auto min-h-0 min-w-0 bg-background p-3 md:px-8 py-4">
+      <main className="flex-1 overflow-y-auto min-h-0 min-w-0 bg-background ">
         <TopBar
           onNewNote={onNewNote}
           searchQuery={searchQuery}

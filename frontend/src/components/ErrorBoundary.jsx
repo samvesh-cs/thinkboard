@@ -33,7 +33,7 @@ export default class ErrorBoundary extends Component {
 
                     <button
                         onClick={() => window.location.reload()}
-                        className="mt-6 flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
+                        className="mt-6 flex items-center gap-2 bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
                     >
                         <RefreshCw size={17} />
                         Reload application

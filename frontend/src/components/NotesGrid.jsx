@@ -12,7 +12,7 @@ export default function NotesGrid({
   const { toggleFavorite } = useNotes();
 
   return (
-    <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4">
+    <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 xl:columns-4 px-4 sm:px-4 lg:px-6">
       {notes.map((note) => (
         <div key={note._id} className="mb-4 break-inside-avoid">
           <NoteCard

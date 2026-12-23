@@ -23,7 +23,7 @@ export default function NoteDetails({
             <div className="mb-6 flex items-center justify-between gap-3">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-muted-foreground duration-200 transition-colors hover:text-foreground"
+                    className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground duration-200 transition-colors hover:text-foreground"
                 >
                     <ArrowLeft size={18} />
                     Back
@@ -32,7 +32,7 @@ export default function NoteDetails({
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => onEdit(note)}
-                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 text-primary"
+                        className="flex items-center gap-2  border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 text-primary"
                     >
                         <Pencil size={16} />
                         Edit
@@ -40,7 +40,7 @@ export default function NoteDetails({
 
                     <button
                         onClick={() => onDelete(note)}
-                        className="flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-400/10"
+                        className="flex items-center gap-2 border border-border px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-400/10"
                     >
                         <Trash2 size={16} />
                         Delete
@@ -49,7 +49,7 @@ export default function NoteDetails({
             </div>
 
             {/* Note Details */}
-            <article className="overflow-hidden rounded-xl border border-border bg-card">
+            <article className="overflow-hidden border border-border bg-card">
 
                 {/* Note Header */}
                 <div className="border-b border-border p-5 sm:p-7">
@@ -76,7 +76,7 @@ export default function NoteDetails({
                                     ? "Remove from favourites"
                                     : "Add to favourites"
                             }
-                            className="shrink-0 rounded-md p-1 text-muted-foreground transition hover:text-amber-400 active:scale-95"
+                            className="shrink-0 p-1 text-muted-foreground transition hover:text-amber-400 active:scale-95"
                         >
                             <Star
                                 size={20}

@@ -34,14 +34,18 @@
 
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
 }
 
+button {
+  cursor: pointer;
+}
 
 .loading-dot {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background-color: #3ECF8E;
+  background-color: var(--primary);
   animation: thinkboard-dot 0.9s infinite ease-in-out;
 }
 
@@ -58,7 +62,9 @@
 }
 
 @keyframes thinkboard-dot {
-  0%, 80%, 100% {
+  0%,
+  80%,
+  100% {
     transform: translateY(0);
     opacity: 0.4;
   }

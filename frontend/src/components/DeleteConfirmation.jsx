@@ -56,7 +56,7 @@ export default function DeleteConfirmation({
         aria-modal="true"
         aria-labelledby="delete-dialog-title"
         aria-describedby="delete-dialog-description"
-        className="relative w-full max-w-md rounded-2xl border border-white/10 bg-[#171717] p-7 shadow-2xl"
+        className="relative w-full max-w-md  border border-white/10 bg-[#171717] p-7 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -68,7 +68,7 @@ export default function DeleteConfirmation({
           <X size={22} />
         </button>
 
-        <div className="mx-auto mb-4 flex h-18 w-18 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground">
+        <div className="mx-auto mb-4 flex h-18 w-18 items-center justify-center border border-border bg-card text-muted-foreground">
           <Trash2 size={30} strokeWidth={1.8} />
         </div>
 
@@ -90,7 +90,7 @@ export default function DeleteConfirmation({
           <button
             onClick={onCancel}
             disabled={isDeleting}
-            className="flex-1 rounded-xl border border-white/15 px-5 py-3 font-medium text-white transition hover:bg-white/5 disabled:opacity-50"
+            className="flex-1  border border-white/15 px-5 py-3 font-medium text-white transition hover:bg-white/5 disabled:opacity-50"
           >
             Cancel
           </button>
@@ -98,7 +98,7 @@ export default function DeleteConfirmation({
           <button
             onClick={handleConfirm}
             disabled={isDeleting}
-            className="flex-1 rounded-xl bg-destructive px-5 py-3 font-semibold text-white transition hover:bg-destructive/80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex-1 bg-destructive px-5 py-3 font-semibold text-white transition hover:bg-destructive/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isDeleting ? "Deleting..." : confirmLabel}
           </button>
