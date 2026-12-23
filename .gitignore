@@ -155,4 +155,10 @@ thumb
 sketch
 
 /docs
+# Environment files
+.env.*
+!.env.example
+
+# Local editor files
+.idea/
 # End of https://www.toptal.com/developers/gitignore/api/node,react

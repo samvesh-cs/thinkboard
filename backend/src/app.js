@@ -1,12 +1,18 @@
-import express from "express"
-import notesRoutes from "./routes/notes.routes.js"
-import authRoutes from  "./routes/auth.routes.js"
-import rateLimiter from "./middleware/ratelimiter.middleware.js"
-import errorHandler from "./middleware/error.middleware.js"
-import cors from "cors"
+import express from "express";
+import helmet from "helmet";
+import cors from "cors";
 import cookieParser from "cookie-parser";
 
+import notesRoutes from "./routes/notes.routes.js";
+import authRoutes from "./routes/auth.routes.js";
+import errorHandler from "./middleware/error.middleware.js";
+import createRateLimiter from "./middleware/ratelimiter.middleware.js";
+import { generalLimiter } from "./config/upstash.js";
+
 const app = express()
+
+app.set("trust proxy", 1);
+app.use(helmet());
 
 app.use(
     cors({
@@ -14,14 +20,22 @@ app.use(
         credentials: true,
     })
 );
-app.use(express.json())
+
+app.get("/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Thinkboard API is running",
+    });
+});
+
+app.use("/api", createRateLimiter(generalLimiter));
+app.use(express.json({ limit: "20kb" }));
 app.use(cookieParser());
-app.use(rateLimiter)
+
 
 app.use("/api/auth", authRoutes)
 app.use("/api/notes", notesRoutes)
 
-// unknown routes
 app.use((req, res, next) => {
     const error = new Error(`Route not found: ${req.originalUrl}`);
     error.statusCode = 404;

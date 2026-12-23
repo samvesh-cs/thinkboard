@@ -50,7 +50,9 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
             setSelectedNote(updatedNote);
             onClose();
         } catch (error) {
-            console.error("Note update failed:", error);
+            if (import.meta.env.DEV) {
+                console.error("Note update failed:", error);
+            }
 
             if (error.response?.status !== 429) {
                 showError("Failed to update note");

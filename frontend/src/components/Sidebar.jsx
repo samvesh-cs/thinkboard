@@ -48,7 +48,9 @@ export default function Sidebar() {
       setIsMobileOpen(false);
       navigate("/login", { replace: true });
     } catch (error) {
-      console.error("Logout failed:", error);
+      if (import.meta.env.DEV) {
+        console.error("Logout failed:", error);
+      }
       showError("Unable to sign out. Please check your connection and try again.");
     }
   };

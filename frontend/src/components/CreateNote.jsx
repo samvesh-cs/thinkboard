@@ -55,7 +55,9 @@ export default function CreateNote({ isOpen, onClose, }) {
             setContent("");
             onClose();
         } catch (error) {
-            console.error("Note creation failed:", error);
+            if (import.meta.env.DEV) {
+                console.error("Note creation failed:", error);
+            }
 
             if (error.response?.status !== 429) {
                 showError("Failed to create note");

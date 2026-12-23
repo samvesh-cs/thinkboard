@@ -30,9 +30,11 @@ export default function DeleteConfirmation({
     try {
       setIsDeleting(true);
       await onConfirm();
-    
+
     } catch (error) {
-      console.error("Delete confirmation error:", error);
+      if (import.meta.env.DEV) {
+        console.error("Delete confirmation error:", error);
+      }
     } finally {
       setIsDeleting(false);
     }
@@ -96,7 +98,7 @@ export default function DeleteConfirmation({
           <button
             onClick={handleConfirm}
             disabled={isDeleting}
-           className="flex-1 rounded-xl bg-destructive px-5 py-3 font-semibold text-white transition hover:bg-destructive/80 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex-1 rounded-xl bg-destructive px-5 py-3 font-semibold text-white transition hover:bg-destructive/80 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isDeleting ? "Deleting..." : confirmLabel}
           </button>

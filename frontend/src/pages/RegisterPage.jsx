@@ -32,12 +32,12 @@ export default function RegisterPage() {
 
             navigate("/app");
         } catch (error) {
-            console.error("Registration failed:", error);
-
-            showError(
-                error.response?.data?.message ||
-                "Registration failed. Please try again."
-            );
+            if (error.response?.status !== 429) {
+                showError(
+                    error.response?.data?.message ||
+                    "Something went wrong. Please try again."
+                );
+            }
         } finally {
             setIsLoading(false);
         }

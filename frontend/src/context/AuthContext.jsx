@@ -23,7 +23,31 @@ export function AuthProvider({ children }) {
     };
 
     useEffect(() => {
-        checkAuth();
+        let isMounted = true;
+
+        const verifyUser = async () => {
+            try {
+                const response = await getCurrentUser();
+
+                if (isMounted) {
+                    setUser(response.user);
+                }
+            } catch {
+                if (isMounted) {
+                    setUser(null);
+                }
+            } finally {
+                if (isMounted) {
+                    setIsAuthLoading(false);
+                }
+            }
+        };
+
+        verifyUser();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const isAuthenticated = Boolean(user);

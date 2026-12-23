@@ -25,11 +25,12 @@ export default function LoginPage() {
 
             navigate("/app");
         } catch (error) {
-            console.error("Login failed:", error);
-            showError(
-                error.response?.data?.message ||
-                "Login failed. Please try again."
-            );
+            if (error.response?.status !== 429) {
+                showError(
+                    error.response?.data?.message ||
+                    "Something went wrong. Please try again."
+                );
+            }
         } finally {
             setIsLoading(false);
         }
@@ -91,7 +92,7 @@ export default function LoginPage() {
                                     Password
                                 </label>
 
-                                
+
                             </div>
 
                             <div className="relative">

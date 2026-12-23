@@ -1,21 +1,24 @@
-import ratelimit from "../config/upstash.js"
+function createRateLimiter(limiter) {
+    return async function rateLimiter(req, res, next) {
+        try {
+            const identifier = req.ip || "unknown";
+            const { success } = await limiter.limit(identifier);
 
-async function rateLimiter(req,res,next){
-    try {
-        const {success} = await ratelimit.limit(req.ip)
+            if (!success) {
+                return res.status(429).json({
+                    success: false,
+                    message: "Too many requests. Please try again later.",
+                });
+            }
 
-        if(!success){
-            return res.status(429).json({
-                success:false,
-                message:"Too many request, please try again later"
-            })
+            next();
+        } catch (error) {
+            if (import.meta.env.DEV) {
+                console.error("Rate limiter error:", error);
+            }
+            next(error);
         }
-        next()
-        
-    } catch (error) {
-        console.error("Rate Limit Error",error)
-        next(error)
-    }
-} 
+    };
+}
 
-export default rateLimiter
+export default createRateLimiter;
