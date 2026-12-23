@@ -14,12 +14,14 @@ const app = express()
 app.set("trust proxy", 1);
 app.use(helmet());
 
-app.use(
-    cors({
-        origin: process.env.FRONTEND_URL || "http://localhost:5173",
-        credentials: true,
-    })
-);
+const allowedOrigins = process.env.FRONTEND_URLS
+    .split(",")
+    .map((url) => url.trim());
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true,
+}));
 
 app.get("/", (req, res) => {
     res.status(200).json({
