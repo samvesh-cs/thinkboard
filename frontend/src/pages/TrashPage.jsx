@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Trash2 } from "lucide-react";
+import { Trash, Trash2 } from "lucide-react";
 import EmptyState from "../components/EmptyState.jsx";
 import DotsLoader from "../components/DotsLoader.jsx";
 import NotesGrid from "../components/NotesGrid.jsx";
@@ -50,15 +50,13 @@ export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash
     }
 
     return (
-        <div className="space-y-3">
-         
-            <div className="flex items-center justify-between gap-3">
-                <div>
-
-                    <p className="text-base text-foreground ">
+        <div className="space-y-4 sm:space-y-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                <div className="space-y-0.5">
+                    <p className="text-sm sm:text-base text-foreground leading-snug">
                         Notes in Trash are automatically deleted after 7 days
                     </p>
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-xs sm:text-sm text-muted-foreground">
                         {filteredNotes.length} deleted{" "}
                         {filteredNotes.length === 1 ? "note" : "notes"}
                     </p>
@@ -67,10 +65,10 @@ export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash
                 <button
                     type="button"
                     onClick={onEmptyTrash}
-                    className="flex items-center gap-2 rounded-lg border hover:border-red-400/20 border-border px-3 py-2 text-sm font-medium text-foreground hover:text-destructive transition hover:bg-destructive/10"
+                    className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap rounded-lg border border-border px-3 py-2 sm:px-4 text-xs sm:text-sm font-medium text-foreground transition hover:border-red-400/20 hover:bg-destructive/10 hover:text-destructive"
                 >
-                    <Trash2 size={16} />
-                    Empty Trash
+                    <Trash2 className="size-3.5 sm:size-4 shrink-0" />
+                    <span>Clear Trash</span>
                 </button>
             </div>
 
@@ -81,5 +79,6 @@ export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash
                 onDelete={onPermanentDelete}
             />
         </div>
+
     );
 }
