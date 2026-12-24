@@ -14,6 +14,7 @@ import {
 import { showError } from "../utils/toast.jsx";
 import { useState } from "react";
 import { useAuth } from "../hooks/useAuth.js";
+import BrandLogo from "./BrandLogo.jsx";
 
 const navItems = [
   {
@@ -65,7 +66,7 @@ export default function Sidebar() {
           onClick={() => setIsMobileOpen(true)}
           aria-label="Open sidebar"
           aria-expanded={isMobileOpen}
-          className="fixed right-4 top-4 z-40 flex items-center justify-center border border-border bg-sidebar p-2 text-foreground shadow-md lg:hidden"
+          className="fixed right-4 rounded-md top-4 z-40 flex items-center justify-center border-border  p-2 text-foreground lg:hidden"
         >
           <Menu size={22} />
         </button>
@@ -91,7 +92,6 @@ export default function Sidebar() {
       border-r border-border
       bg-sidebar text-foreground
       transition-all duration-300 ease-in-out
-
       w-64
       ${isCollapsed ? "lg:w-16" : "lg:w-64"}
 
@@ -102,19 +102,9 @@ export default function Sidebar() {
       >
         {/* Sidebar Header */}
         <div className={`flex ${isCollapsed ? "justify-center" : ""} shrink-0 items-center justify-between gap-2 py-4 px-4 border-b border-border`}>
+          <div className={`flex min-w-0 items-center gap-2 whitespace-nowrap text-xl font-bold ${isCollapsed ? "lg:hidden" : ""}`}>
+            <BrandLogo />
 
-          <div
-            className={`flex min-w-0 items-center gap-2
-          whitespace-nowrap text-xl font-bold
-          ${isCollapsed ? "lg:hidden" : ""}
-        `}
-          >
-            <img
-              className="h-10 w-10 shrink-0 object-contain transition-transform duration-200 hover:scale-105"
-              src="/logo.webp"
-              alt="Thinkboard"
-            />
-            Thinkboard
           </div>
 
           {/* Desktop Collapse Button */}
@@ -161,25 +151,12 @@ export default function Sidebar() {
                   setIsAccountOpen(false);
                 }}
                 title={isCollapsed ? item.title : undefined}
-                className={({ isActive }) =>
-                  `
-                mx-2 flex items-center gap-3
-                px-3 py-2.5
-                text-base font-medium tracking-tight border-border text-muted-foreground
-                transition-colors
-                ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
-                ${isActive ? "bg-card border text-primary shadow-md" : "hover:text-white"}
-              `
-                }
+                className={({ isActive }) => `mx-2 flex items-center gap-3 px-3 py-2.5 text-base font-medium tracking-tight border-border text-muted-foreground transition-colors ${isCollapsed ? "lg:justify-center lg:px-2" : ""}
+                ${isActive ? "bg-background/50 border rounded-md text-primary shadow-md" : "hover:text-white"}`}
               >
                 {item.icon}
 
-                <span
-                  className={`
-                whitespace-nowrap
-                ${isCollapsed ? "lg:hidden" : ""}
-              `}
-                >
+                <span className={`whitespace-nowrap ${isCollapsed ? "lg:hidden" : ""}`}>
                   {item.title}
                 </span>
               </NavLink>
@@ -196,7 +173,7 @@ export default function Sidebar() {
               className={`
             absolute bottom-full z-50 mb-2
             w-[calc(100%-1rem)] min-w-0
-            border border-border bg-card p-2 shadow-xl
+            border border-border bg-card rounded-md p-2 shadow-xl
             ${isCollapsed ? "left-full ml-2 lg:w-60" : "left-2"}
             lg:${isCollapsed ? "left-full" : "left-0"}
           `}
@@ -220,7 +197,7 @@ export default function Sidebar() {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="mt-1 flex w-full items-center gap-3 px-3 py-2 text-sm text-red-400 transition-colors hover:bg-red-500/10"
+                className="mt-1 flex w-full rounded-md items-center gap-3 px-3 py-2 text-sm text-red-400 transition-colors hover:bg-red-500/10"
               >
                 <LogOut size={17} />
                 Sign out

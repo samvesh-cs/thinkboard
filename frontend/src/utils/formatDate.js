@@ -1,9 +1,8 @@
 export function formatDate(date) {
     if (!date) return "Date unavailable";
 
-    return new Date(date).toLocaleDateString("en-IN", {
-        day: "numeric",
+    return new Date(date).toLocaleDateString("en-US", {
         month: "short",
-        year: "numeric",
+        day: "numeric",
     });
 }

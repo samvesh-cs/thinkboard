@@ -45,7 +45,7 @@ export default function TopBar({
       <div className="flex w-full items-center gap-2 sm:gap-3 lg:w-auto">
 
         {/* Search */}
-        <div className="flex min-w-0 flex-1 items-center gap-2 border border-border bg-card px-3 py-2.5 transition-colors focus-within:border-primary sm:py-3 lg:w-64 lg:flex-none">
+        <div className="flex min-w-0 flex-1 rounded-md items-center gap-2 border border-border bg-card px-3 py-2.5 transition-colors focus-within:border-primary sm:py-3 lg:w-64 lg:flex-none">
 
           <Search
             size={18}
@@ -58,7 +58,7 @@ export default function TopBar({
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search notes..."
             aria-label="Search notes"
-            className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            className="w-full min-w-0 rounded-md bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
           />
         </div>
 

@@ -83,7 +83,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="edit-note-title"
-                className="flex h-full w-full flex-col overflow-hidden bg-card text-foreground shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-xl  sm:border sm:border-border"
+                className="flex h-full w-full flex-col rounded-md overflow-hidden bg-card text-foreground shadow-2xl sm:h-auto sm:max-h-[90vh] sm:max-w-xl  sm:border sm:border-border"
             >
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-border px-4 pb-2 pt-3 sm:px-6">
@@ -105,7 +105,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                         onClick={handleClose}
                         disabled={loading}
                         aria-label="Close edit note"
-                        className=" p-2 text-muted-foreground transition-colors hover:bg-sidebar hover:text-foreground disabled:opacity-50"
+                        className=" p-2 rounded-md text-muted-foreground transition-colors hover:bg-sidebar hover:text-foreground disabled:opacity-50"
                     >
                         <X size={20} />
                     </button>
@@ -117,7 +117,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                     className="flex min-h-0 flex-1 flex-col"
                 >
                     <div className="flex-1 overflow-y-auto p-4 sm:p-6">
-                        <div className="w-full border border-border bg-background px-3 py-3 text-sm outline-none transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
+                        <div className="w-full border border-border rounded-md bg-background px-3 py-3 text-sm outline-none transition-colors focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
 
                             <input
                                 id="edit-note-title-input"
@@ -153,7 +153,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                             type="button"
                             onClick={handleClose}
                             disabled={loading}
-                            className="w-full border border-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-50 sm:w-auto"
+                            className="w-full rounded-md border border-border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-accent disabled:opacity-50 sm:w-auto"
                         >
                             Cancel
                         </button>
@@ -161,7 +161,7 @@ export default function EditNote({ isOpen, onClose, note, setSelectedNote }) {
                         <button
                             type="submit"
                             disabled={loading || !title.trim() || !content.trim()}
-                            className="flex w-full items-center justify-center gap-2 bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                            className="flex w-full items-center justify-center gap-2 bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors rounded-md hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                         >
                             {loading ? (
                                 <LoaderCircle className="animate-spin" />

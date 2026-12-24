@@ -1,58 +1,50 @@
 import {
     ArrowUpRight,
     Plus,
-    Star,
     Search,
     Trash2,
     FileText,
     RotateCcw,
+    Star, Pencil, Trash
 } from "lucide-react";
 import { Link } from "react-router";
-
+import Button from "../components/Button.jsx";
+import BrandLogo from "../components/BrandLogo.jsx";
 const previewNotes = [
     {
         title: "Ideas for the weekend",
         content: "A little room to think, a long walk, and the bookstore on 5th...",
         date: "Today",
-        favourite: true,
+        favourite: false,
+        createdAt: "Oct 10",
     },
     {
         title: "Things worth remembering",
         content: "Keep the first version simple. Make the useful thing feel effortless.",
         date: "Yesterday",
         favourite: false,
+        createdAt: "Nov 26",
     },
     {
         title: "Reading list",
         content: "The creative act · Ways of seeing · A room of one's own",
         date: "Oct 18",
-        favourite: true,
+        favourite: false,
+        createdAt: "Dec 3",
     },
     {
         title: "A note to myself",
         content: "Good ideas show up when you give them somewhere to land.",
         date: "Oct 16",
-        favourite: false,
+        favourite: true,
+        createdAt: "Dec 10",
     },
 ];
 
-function BrandLogo({ compact = false }) {
-    return (
-        <div className="flex items-center gap-2.5">
-            <img
-                src="/logo.webp"
-                alt=""
-                aria-hidden="true"
-                className="h-9 w-9 shrink-0 object-contain"
-            />
-            {!compact && (
-                <span className="text-base font-semibold tracking-tight text-foreground">
-                    thinkboard
-                </span>
-            )}
-        </div>
-    );
-}
+
+
+const iconBtnBase =
+    "group flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
 
 function DashboardPreview() {
     return (
@@ -107,43 +99,102 @@ function DashboardPreview() {
                                 </p>
                             </div>
 
-                            <div className="flex shrink-0 items-center gap-1.5 bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground sm:text-sm">
-                                <Plus size={14} />
-                                New note
+                            <div className="flex w-full items-center gap-2 sm:gap-3 lg:w-auto">
+
+                                <div className="flex min-w-0 flex-1 rounded-md items-center gap-2 border border-border bg-card px-3 py-2.5 transition-colors focus-within:border-primary sm:py-3 lg:w-64 lg:flex-none">
+
+                                    <Search size={18} className="shrink-0 text-muted-foreground" />
+
+                                    <input
+                                        type="text"
+                                        placeholder="Search notes..."
+                                        aria-label="Search notes preview"
+                                        readOnly
+                                        tabIndex={-1}
+                                        className="w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+                                    />
+                                </div>
+                                <Button />
                             </div>
                         </div>
-
-                        <div className="mt-5 flex h-10 items-center gap-2 border border-border bg-card px-3 text-sm text-muted-foreground sm:mt-6">
-                            <Search size={14} />
-                            <span>Search your notes...</span>
-                        </div>
-
                         <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                             {previewNotes.map((note) => (
                                 <article
                                     key={note.title}
-                                    className="min-w-0 border border-border bg-card p-3 transition-colors duration-200 sm:min-h-28 sm:p-4"
+                                    className="group/card card flex min-w-0 flex-col gap-2.5 rounded-md border border-border bg-card p-2 text-foreground transition-colors duration-200 sm:p-3"
                                 >
-                                    <div className="flex items-start justify-between gap-2">
-                                        <h4 className="truncate text-sm font-semibold sm:text-base">
+                                    {/* Header */}
+                                    <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                                        <h2 className="min-w-0 flex-1 wrap-break-word text-base font-semibold sm:text-lg">
                                             {note.title}
-                                        </h4>
+                                        </h2>
 
-                                        <Star
-                                            size={14}
-                                            className={note.favourite
-                                                ? "shrink-0 fill-primary text-primary"
-                                                : "shrink-0 text-muted-foreground"}
-                                        />
+                                        {/* Actions and Date */}
+                                        <div className="flex min-w-0 shrink-0 items-center gap-1">
+
+                                            {/* Edit and Delete */}
+                                            <div className="flex items-center gap-1 opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover/card:opacity-100 sm:group-focus-within/card:opacity-100">
+                                                <button
+                                                    type="button" aria-label="Edit note"
+                                                    className={`${iconBtnBase} hover:text-primary focus-visible:outline-primary`}
+                                                >
+                                                    <Pencil size={18} className="transition-transform duration-200 group-hover:scale-110" />
+                                                </button>
+
+                                                <button
+                                                    type="button" aria-label="Delete note"
+                                                    className={`${iconBtnBase} hover:text-destructive focus-visible:outline-destructive`}
+                                                >
+                                                    <Trash size={18} className="transition-transform duration-200 group-hover:scale-110" />
+                                                </button>
+                                            </div>
+
+                                            {/* Favourite */}
+                                            <button
+                                                type="button"
+                                                aria-label={
+                                                    note.favourite
+                                                        ? "Remove from favourites"
+                                                        : "Add to favourites"
+                                                }
+                                                aria-pressed={Boolean(note.favourite)}
+                                                className={`${iconBtnBase} hover:text-primary focus-visible:outline-primary ${note.favourite
+                                                    ? "opacity-100"
+                                                    : "opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover/card:opacity-100 sm:group-focus-within/card:opacity-100"
+                                                    }`}
+                                            >
+                                                <Star
+                                                    size={18}
+                                                    className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${note.favourite
+                                                        ? "fill-primary text-primary"
+                                                        : "group-hover:text-primary"
+                                                        }`}
+                                                />
+                                            </button>
+
+                                            {/* Desktop Date */}
+                                            <div
+                                                aria-hidden="true"
+                                                className="mx-1 hidden h-5 border-l border-border sm:block"
+                                            />
+
+                                            <time className="ml-1 hidden whitespace-nowrap font-mono text-sm text-muted-foreground sm:inline">
+                                                {note.createdAt}
+                                            </time>
+                                        </div>
                                     </div>
 
-                                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-muted-foreground sm:text-sm">
+                                    {/* Note Content */}
+                                    <p className="line-clamp-3 wrap-break-word text-sm leading-relaxed text-muted-foreground">
                                         {note.content}
                                     </p>
 
-                                    <p className="mt-3 text-xs text-muted-foreground">
-                                        {note.date}
-                                    </p>
+                                    {/* Mobile Date */}
+                                    <div className="mt-0.5 flex items-center sm:hidden">
+                                        <time className="font-mono text-xs text-muted-foreground">
+                                            {note.createdAt}
+                                        </time>
+                                    </div>
                                 </article>
                             ))}
                         </div>
@@ -154,17 +205,27 @@ function DashboardPreview() {
     );
 }
 
-function FeatureCard({ number, title, description, icon: Icon, className = "" }) {
+
+function FeatureCard({
+    number,
+    title,
+    description,
+    icon: Icon,
+    className = "",
+}) {
     return (
         <article
-            className={`flex min-h-47.5 flex-col justify-between border border-border bg-card p-5 sm:p-6 ${className}`}
+            className={`flex min-h-48 flex-col justify-between border border-border bg-card p-5 sm:p-6 ${className}`}
         >
             <div className="flex items-center justify-between">
                 <span className="text-xs font-medium tabular-nums text-muted-foreground">
                     {number}
                 </span>
 
-                <div className="flex h-9 w-9 items-center justify-center border border-border text-muted-foreground">
+                <div
+                    aria-hidden="true"
+                    className="flex size-9 items-center justify-center border border-border text-muted-foreground"
+                >
                     <Icon size={16} strokeWidth={1.7} />
                 </div>
             </div>
@@ -187,19 +248,19 @@ function HowItWorks() {
         {
             number: "01",
             title: "Capture",
-            description: "Write down an idea as soon as it comes to mind.",
+            description: "Write down an idea before it slips away.",
             icon: Plus,
         },
         {
             number: "02",
             title: "Organize",
-            description: "Keep your notes together and favourite the important ones.",
+            description: "Keep your notes together and mark important ones as favourites.",
             icon: FileText,
         },
         {
             number: "03",
             title: "Find it again",
-            description: "Search your notes or restore something from Trash.",
+            description: "Search for old ideas or restore notes you've deleted.",
             icon: Search,
         },
     ];
@@ -219,18 +280,17 @@ function HowItWorks() {
                         A simple place to write, organize and return to the things you don't want to forget.
                     </p>
                 </div>
-
-                <div className="mt-10 grid gap-0 border border-border sm:grid-cols-3">
+                <div className="mt-10 grid grid-cols-1 border border-border sm:grid-cols-3">
                     {steps.map((step, index) => {
                         const Icon = step.icon;
 
                         return (
                             <article
                                 key={step.number}
-                                className={`flex min-h-47.5 flex-col justify-between p-5 sm:p-6 
-                                    ${index !== 0
-                                        ? "border-t border-border sm:border-l sm:border-t-0"
-                                        : ""}`}
+                                className={`flex min-h-48 flex-col justify-between p-5 sm:p-6 ${index !== 0
+                                    ? "border-t border-border sm:border-l sm:border-t-0"
+                                    : ""
+                                    }`}
                             >
                                 <div className="flex items-center justify-between">
                                     <span className="text-sm tabular-nums text-muted-foreground">
@@ -238,6 +298,7 @@ function HowItWorks() {
                                     </span>
 
                                     <Icon
+                                        aria-hidden="true"
                                         size={19}
                                         strokeWidth={1.6}
                                         className="text-primary"
@@ -245,7 +306,7 @@ function HowItWorks() {
                                 </div>
 
                                 <div className="mt-8">
-                                    <h3 className="text-lg font-semibold">
+                                    <h3 className="text-lg font-semibold tracking-tight">
                                         {step.title}
                                     </h3>
 
@@ -261,6 +322,7 @@ function HowItWorks() {
         </section>
     );
 }
+
 
 export default function LandingPage() {
     return (

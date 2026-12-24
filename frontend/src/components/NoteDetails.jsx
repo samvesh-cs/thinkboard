@@ -17,13 +17,13 @@ export default function NoteDetails({
     const formattedDate = formatDate(note.createdAt);
 
     return (
-        <div className="mx-auto w-full max-w-4xl">
+        <div className="mx-auto w-full max-w-4xl ">
 
             {/* Navigation */}
-            <div className="mb-6 flex items-center justify-between gap-3">
+            <div className="mb-6 flex items-center justify-between mx-4 md:mx-0 gap-3">
                 <button
                     onClick={onBack}
-                    className="flex items-center gap-2 px-3 py-2 text-sm text-muted-foreground duration-200 transition-colors hover:text-foreground"
+                    className="flex items-center rounded-md gap-2 px-3 py-2 text-sm text-muted-foreground duration-200 transition-colors hover:text-foreground"
                 >
                     <ArrowLeft size={18} />
                     Back
@@ -32,7 +32,7 @@ export default function NoteDetails({
                 <div className="flex items-center gap-2">
                     <button
                         onClick={() => onEdit(note)}
-                        className="flex items-center gap-2  border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 text-primary"
+                        className="flex items-center rounded-md gap-2  border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-primary/10 text-primary"
                     >
                         <Pencil size={16} />
                         Edit
@@ -40,7 +40,7 @@ export default function NoteDetails({
 
                     <button
                         onClick={() => onDelete(note)}
-                        className="flex items-center gap-2 border border-border px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-400/10"
+                        className="flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium text-red-400 transition-colors hover:bg-red-400/10"
                     >
                         <Trash2 size={16} />
                         Delete
@@ -49,14 +49,13 @@ export default function NoteDetails({
             </div>
 
             {/* Note Details */}
-            <article className="overflow-hidden border border-border bg-card">
+            <article className="overflow-hidden border mx-4 md:mx-0 rounded-md border-border bg-card">
 
                 {/* Note Header */}
                 <div className="border-b border-border p-5 sm:p-7">
 
                     <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-                        <div className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
-                            <Calendar size={15} />
+                        <div className="flex font-mono items-center gap-2 text-xs text-muted-foreground sm:text-sm">
                             <span>{formattedDate}</span>
                         </div>
 
@@ -71,21 +70,12 @@ export default function NoteDetails({
                                     // error already handled by NotesContext
                                 }
                             }}
-                            aria-label={
-                                note.isFavorite
-                                    ? "Remove from favourites"
-                                    : "Add to favourites"
-                            }
-                            className="shrink-0 p-1 text-muted-foreground transition hover:text-amber-400 active:scale-95"
+                            aria-label={note.isFavorite ? "Remove from favourites" : "Add to favourites"}
+                            className="shrink-0 p-1 text-muted-foreground transition hover:text-primary active:scale-95"
                         >
-                            <Star
-                                size={20}
-
-                                className={`cursor-pointer transition-colors ${note.isFavorite
-                                    ? "fill-amber-400 text-amber-400"
-                                    : "text-muted-foreground"
-                                    }`}
-
+                            <Star size={19}
+                                className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 
+                                            ${note.isFavorite ? "fill-primary text-primary" : "group-hover:text-primary"}`}
                             />
                         </button>
                     </div>

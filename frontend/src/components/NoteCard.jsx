@@ -1,6 +1,12 @@
-import { Star, Calendar, Pencil, Trash, RotateCcw } from "lucide-react";
-import { formatDate } from "../utils/formatDate.js";
 import { useState } from "react";
+import { Star, Pencil, Trash, RotateCcw } from "lucide-react";
+import { formatDate } from "../utils/formatDate.js";
+
+const iconBtnBase =
+  "group flex size-9 shrink-0 items-center justify-center rounded-sm text-muted-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50";
+
+const revealOnHoverClass =
+  "opacity-100 transition-opacity duration-200 sm:opacity-0 sm:group-hover/card:opacity-100 sm:group-focus-within/card:opacity-100";
 
 export default function NoteCard({
   data,
@@ -12,135 +18,189 @@ export default function NoteCard({
   variant = "default",
 }) {
   const isTrash = variant === "trash";
+
   const [isToggling, setIsToggling] = useState(false);
 
-  async function handleToggleFavorite() {
+  // Toggle favourite.
+  async function handleToggleFavorite(event) {
+    event.stopPropagation();
+
     if (isToggling) return;
 
     setIsToggling(true);
 
     try {
-      await onToggleFavorite(data._id);
+      await onToggleFavorite?.(data._id);
     } catch {
-      // NotesContext already handles the error toast
+      // NotesContext already handles the error toast.
     } finally {
       setIsToggling(false);
     }
   }
 
-  return (
-    <div
-      role={isTrash ? undefined : "button"}
-      tabIndex={isTrash ? undefined : 0}
-      onClick={() => !isTrash && onOpen?.(data)}
-      onKeyDown={(event) => {
-        // Only handle keyboard events on the card itself
-        if (event.target !== event.currentTarget) return;
+  function handleRestore(event) {
+    event.stopPropagation();
+    onRestore?.(data._id);
+  }
 
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onOpen?.(data);
-        }
-      }}
-      aria-label={!isTrash ? `Open note: ${data.title}` : undefined}
-      className={`flex card min-w-0 flex-col justify-between gap-4 overflow-hidden border border-border bg-card p-4 text-foreground transition-all duration-200 hover:bg-[#292929] focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2 sm:p-5 
-        ${isTrash ? "" : "cursor-pointer hover:border-primary/50"}`}
+  function handlePermanentDelete(event) {
+    event.stopPropagation();
+    onDelete?.(data);
+  }
+
+  const dateValue = isTrash ? data.deletedAt : data.createdAt;
+
+  const formattedDate = isTrash
+    ? `Deleted: ${formatDate(data.deletedAt)}`
+    : formatDate(data.createdAt);
+
+  return (
+    <article
+      onClick={!isTrash ? () => onOpen?.(data) : undefined}
+      className={`group/card card flex min-w-0 flex-col gap-2.5 rounded-md border border-border bg-card p-3 text-foreground transition-colors duration-200 sm:p-4 ${!isTrash
+        ? "cursor-pointer hover:border-primary/50 hover:bg-muted/40"
+        : "hover:border-border/80 hover:bg-muted/20"
+        }`}
     >
-      <div className="flex min-w-0 items-start justify-between gap-3">
-        <h2 className="min-w-0 flex-1 wrapbreak-words  text-base font-semibold sm:text-lg">
-          {data.title}
+      {/* Header */}
+      <div className="flex min-w-0 flex-wrap items-start justify-between gap-x-3 gap-y-2">
+        <h2 className="min-w-0 flex-1 wrap-break-word text-base font-semibold sm:text-lg">
+          {!isTrash ? (
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onOpen?.(data);
+              }}
+              aria-label={`Open note: ${data.title}`}
+              className="w-full wrap-break-word text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              {data.title}
+            </button>
+          ) : (
+            data.title
+          )}
         </h2>
 
-        {!isTrash && (
-          <button
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              handleToggleFavorite();
-            }}
-            aria-label={
-              data.isFavorite
-                ? "Remove from favourites"
-                : "Add to favourites"
-            }
-            className="group shrink-0  p-1 transition-all duration-200  active:scale-90 disabled:cursor-not-allowed disabled:opacity-50"          >
-            <Star
-              size={20}
-              className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${data.isFavorite
-                ? "fill-amber-400 text-amber-400"
-                : "text-muted-foreground group-hover:text-amber-400"
-                }`}
-            />
-          </button>
-
-        )}
-      </div>
-
-      <p className="line-clamp-3 wrap-break-words text-sm leading-relaxed text-muted-foreground">
-        {data.content}
-      </p>
-
-      <div className="flex min-w-0 items-center justify-between gap-2 border-t border-border pt-3">
-        <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:text-sm">
-          <Calendar size={16} className="shrink-0" />
-          <span className="truncate">
-            {isTrash
-              ? `Deleted: ${formatDate(data.deletedAt)}`
-              : formatDate(data.createdAt)}
-          </span>
-        </p>
-
-        <div className="flex items-center gap-1">
+        {/* Actions and Date */}
+        <div className="flex min-w-0 shrink-0 items-center gap-1">
           {isTrash ? (
-            <>
-
+            <div className={`flex items-center gap-1 ${revealOnHoverClass}`}>
               <button
                 type="button"
-                onClick={() => onRestore(data._id)}
+                onClick={handleRestore}
                 aria-label="Restore note"
-                className="shrink-0 group  p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
+                className={`${iconBtnBase} hover:text-primary focus-visible:outline-primary`}
               >
-                <RotateCcw size={20} className="transition-transform duration-300 group-hover:-rotate-45" />
+                <RotateCcw
+                  size={19}
+                  className="transition-transform duration-300 group-hover:-rotate-45"
+                />
               </button>
 
               <button
                 type="button"
-                onClick={() => onDelete(data)}
+                onClick={handlePermanentDelete}
                 aria-label="Delete permanently"
-                className="shrink-0  p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
+                className={`${iconBtnBase} hover:text-destructive focus-visible:outline-destructive`}
               >
-                <Trash size={20} />
+                <Trash
+                  size={19}
+                  className="transition-transform duration-200 group-hover:scale-110"
+                />
               </button>
-            </>
+            </div>
           ) : (
             <>
-              <button
-                type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onEdit(data);
-                }}
-                aria-label="Edit note"
-                className="shrink-0 group  p-1.5 text-muted-foreground transition duration-200 hover:bg-primary/15 hover:text-primary outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-95"
-              >
-                <Pencil size={20} className="transition-transform duration-200 group-hover:scale-110" />
-              </button>
+              {/* Edit and Delete */}
+              <div className={`flex items-center gap-1 ${revealOnHoverClass}`}>
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onEdit?.(data);
+                  }}
+                  aria-label="Edit note"
+                  className={`${iconBtnBase} hover:text-primary focus-visible:outline-primary`}
+                >
+                  <Pencil
+                    size={19}
+                    className="transition-transform duration-200 group-hover:scale-110"
+                  />
+                </button>
 
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onDelete?.(data);
+                  }}
+                  aria-label="Delete note"
+                  className={`${iconBtnBase} hover:text-destructive focus-visible:outline-destructive`}
+                >
+                  <Trash
+                    size={19}
+                    className="transition-transform duration-200 group-hover:scale-110"
+                  />
+                </button>
+              </div>
+
+              {/* Favourite */}
               <button
                 type="button"
-                onClick={(event) => {
-                  event.stopPropagation();
-                  onDelete(data);
-                }}
-                aria-label="Delete note"
-                className="shrink-0 p-1.5 text-muted-foreground transition-all duration-200 hover:bg-destructive/15 hover:text-destructive outline-none focus-visible:ring-2 focus-visible:ring-destructive active:scale-95"
+                disabled={isToggling}
+                onClick={handleToggleFavorite}
+                aria-label={
+                  data.isFavorite
+                    ? "Remove from favourites"
+                    : "Add to favourites"
+                }
+                aria-pressed={Boolean(data.isFavorite)}
+                className={`${iconBtnBase} hover:text-primary focus-visible:outline-primary ${data.isFavorite ? "opacity-100" : revealOnHoverClass
+                  }`}
               >
-                <Trash size={20} />
+                <Star
+                  size={19}
+                  className={`transition-transform duration-200 group-hover:rotate-12 group-hover:scale-110 ${data.isFavorite
+                    ? "fill-primary text-primary"
+                    : "group-hover:text-primary"
+                    }`}
+                />
               </button>
             </>
           )}
+
+          {/* Desktop Date */}
+          <div
+            aria-hidden="true"
+            className={`mx-1 hidden h-5 border-l-2 border-border sm:block ${revealOnHoverClass}`}
+          />
+
+          <time
+            dateTime={dateValue}
+            className="hidden whitespace-nowrap font-mono text-sm text-muted-foreground sm:inline"
+          >
+            {formattedDate}
+          </time>
         </div>
       </div>
-    </div>
+
+      {/* Note Content */}
+      {data.content && (
+        <p className="line-clamp-3 wrap-break-word text-sm leading-relaxed text-muted-foreground">
+          {data.content}
+        </p>
+      )}
+
+      {/* Mobile Date */}
+      <div className="mt-0.5 flex items-center sm:hidden">
+        <time
+          dateTime={dateValue}
+          className="font-mono text-xs text-muted-foreground"
+        >
+          {formattedDate}
+        </time>
+      </div>
+    </article>
   );
 }

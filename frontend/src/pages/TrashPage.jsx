@@ -65,7 +65,7 @@ export default function TrashPage({ searchQuery, onPermanentDelete, onEmptyTrash
                 <button
                     type="button"
                     onClick={onEmptyTrash}
-                    className="inline-flex w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap border border-border px-3 py-2 sm:px-4 text-xs sm:text-sm font-medium text-foreground transition hover:border-red-400/20 hover:bg-destructive/10 hover:text-destructive"
+                    className="inline-flex rounded-md w-full sm:w-auto shrink-0 items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap border border-border px-3 py-2 sm:px-4 text-xs sm:text-sm font-medium text-foreground transition hover:border-red-400/20 hover:bg-destructive/10 hover:text-destructive"
                 >
                     <Trash2 className="size-3.5 sm:size-4 shrink-0" />
                     <span>Clear Trash</span>
